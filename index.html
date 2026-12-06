@@ -1,0 +1,2147 @@
+<!DOCTYPE html>
+<html lang="en" class="dark">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>JULIUS OTHIAMBO // CRT-DEV OS v2.6</title>
+  <script src="https://cdn.tailwindcss.com"></script>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&family=JetBrains+Mono:wght@400;500;700;800&family=VT323&display=swap" rel="stylesheet">
+  <script>
+    tailwind.config = {
+      darkMode: 'class',
+      theme: {
+        extend: {
+          fontFamily: {
+            sans: ['Inter', 'sans-serif'],
+            mono: ['JetBrains Mono', 'monospace'],
+            retro: ['VT323', 'monospace'],
+          },
+          colors: {
+            crt: {
+              bg: '#060908',
+              panel: '#0d1411',
+              green: '#22c55e',
+              phosphor: '#4ade80',
+              amber: '#f59e0b',
+              cyan: '#38bdf8',
+              wood: '#3d2415',
+              woodDark: '#24140b',
+              bezel: '#1c1d21',
+            }
+          }
+        }
+      }
+    }
+  </script>
+  <style>
+    /* Custom CRT & Hardware Aesthetics */
+    :root {
+      --phosphor: #4ade80;
+      --phosphor-glow: rgba(74, 222, 128, 0.35);
+      --screen-brightness: 1;
+    }
+
+    body {
+      background: radial-gradient(circle at 50% 35%, #1c1917 0%, #09090b 85%);
+      overflow-x: hidden;
+      user-select: none;
+    }
+
+    /* Woodgrain TV Casing */
+    .tv-wood-casing {
+      background: 
+        repeating-linear-gradient(
+          90deg,
+          rgba(255, 255, 255, 0.02) 0px,
+          rgba(255, 255, 255, 0.02) 2px,
+          transparent 2px,
+          transparent 8px
+        ),
+        linear-gradient(145deg, #4a2c18 0%, #2e1a0e 45%, #1d1008 100%);
+      box-shadow:
+        0 30px 70px rgba(0, 0, 0, 0.85),
+        inset 0 2px 3px rgba(255, 255, 255, 0.18),
+        inset 0 -4px 10px rgba(0, 0, 0, 0.7);
+    }
+
+    /* Inner Metallic & Dark Bezel */
+    .tv-inner-bezel {
+      background: linear-gradient(180deg, #27272a 0%, #18181b 100%);
+      box-shadow:
+        inset 0 2px 4px rgba(255, 255, 255, 0.1),
+        0 10px 25px rgba(0, 0, 0, 0.8);
+    }
+
+    /* Curved CRT Glass Viewport */
+    .crt-glass-frame {
+      background: #070c0a;
+      border-radius: 26px / 22px;
+      box-shadow:
+        inset 0 0 40px rgba(0, 0, 0, 0.85),
+        inset 0 0 18px rgba(74, 222, 128, 0.14),
+        0 0 0 4px #09090b,
+        0 0 24px rgba(74, 222, 128, 0.08);
+      position: relative;
+      overflow: hidden;
+      filter: brightness(var(--screen-brightness));
+      transition: filter 0.2s ease;
+    }
+
+    /* Subtle Retro Scanlines & RGB Subpixel Overlay (Tuned for High Text Readability) */
+    .crt-scanlines {
+      background: linear-gradient(
+        rgba(18, 16, 16, 0) 50%, 
+        rgba(0, 0, 0, 0.14) 50%
+      ), linear-gradient(
+        90deg,
+        rgba(255, 0, 0, 0.015),
+        rgba(0, 255, 0, 0.01),
+        rgba(0, 0, 255, 0.015)
+      );
+      background-size: 100% 4px, 6px 100%;
+      pointer-events: none;
+    }
+
+    /* Curved Glass Reflection Glare */
+    .crt-reflection {
+      background: radial-gradient(
+        circle at 22% 14%,
+        rgba(255, 255, 255, 0.05) 0%,
+        rgba(255, 255, 255, 0.01) 35%,
+        transparent 65%
+      );
+      pointer-events: none;
+    }
+
+    /* Crisp Retro Phosphor Text Glow */
+    .phosphor-text {
+      text-shadow: 0 0 6px rgba(74, 222, 128, 0.25);
+    }
+    .amber-text {
+      text-shadow: 0 0 6px rgba(245, 158, 11, 0.28);
+    }
+
+    /* Custom Scrollbar Inside TV */
+    .crt-scroll::-webkit-scrollbar {
+      width: 6px;
+    }
+    .crt-scroll::-webkit-scrollbar-track {
+      background: rgba(6, 12, 9, 0.8);
+    }
+    .crt-scroll::-webkit-scrollbar-thumb {
+      background: rgba(74, 222, 128, 0.35);
+      border-radius: 9999px;
+    }
+    .crt-scroll::-webkit-scrollbar-thumb:hover {
+      background: rgba(74, 222, 128, 0.65);
+    }
+
+    /* Static Noise Flicker Animation on Channel Switch */
+    @keyframes staticNoise {
+      0% { transform: translate(0, 0) scale(1.02); opacity: 0.92; }
+      20% { transform: translate(-2%, 1%) scale(1.04); opacity: 0.85; }
+      40% { transform: translate(2%, -2%) scale(1.01); opacity: 0.95; }
+      60% { transform: translate(-1%, 2%) scale(1.03); opacity: 0.75; }
+      80% { transform: translate(1%, -1%) scale(1.02); opacity: 0.45; }
+      100% { transform: translate(0, 0) scale(1); opacity: 0; }
+    }
+
+    .static-active {
+      animation: staticNoise 0.34s steps(2, end) forwards;
+    }
+
+    /* TV Turn-Off Collapse Animation */
+    @keyframes crtOff {
+      0% { transform: scale(1, 1); filter: brightness(1); }
+      45% { transform: scale(1.05, 0.008); filter: brightness(5); }
+      80% { transform: scale(0.005, 0.005); filter: brightness(8); }
+      100% { transform: scale(0, 0); filter: brightness(0); }
+    }
+
+    @keyframes crtOn {
+      0% { transform: scale(0, 0); filter: brightness(0); }
+      35% { transform: scale(0.01, 0.01); filter: brightness(6); }
+      70% { transform: scale(1.02, 0.012); filter: brightness(3); }
+      100% { transform: scale(1, 1); filter: brightness(1); }
+    }
+
+    .crt-power-off {
+      animation: crtOff 0.42s cubic-bezier(0.23, 1, 0.32, 1) forwards;
+    }
+    .crt-power-on {
+      animation: crtOn 0.48s cubic-bezier(0.23, 1, 0.32, 1) forwards;
+    }
+
+    /* Developer Character SVG Keyframe Animations */
+    @keyframes armLeftType {
+      0%, 100% { transform: translateY(0px) rotate(0deg); }
+      50% { transform: translateY(-3px) rotate(-4deg); }
+    }
+    @keyframes armRightType {
+      0%, 100% { transform: translateY(-2px) rotate(3deg); }
+      50% { transform: translateY(1px) rotate(-2deg); }
+    }
+    @keyframes headBob {
+      0%, 100% { transform: translateY(0px) rotate(0deg); }
+      50% { transform: translateY(1.5px) rotate(1.5deg); }
+    }
+    @keyframes steamRise {
+      0% { transform: translateY(0) scaleX(1); opacity: 0; }
+      40% { opacity: 0.7; }
+      100% { transform: translateY(-14px) scaleX(1.3); opacity: 0; }
+    }
+    @keyframes codeScroll {
+      0% { transform: translateY(0); }
+      100% { transform: translateY(-18px); }
+    }
+    @keyframes ledPulse {
+      0%, 100% { opacity: 1; }
+      50% { opacity: 0.35; }
+    }
+
+    .anim-arm-left {
+      transform-origin: 120px 142px;
+      animation: armLeftType 0.24s infinite ease-in-out;
+    }
+    .anim-arm-right {
+      transform-origin: 162px 142px;
+      animation: armRightType 0.21s infinite ease-in-out;
+    }
+    .anim-head {
+      transform-origin: 142px 112px;
+      animation: headBob 2.4s infinite ease-in-out;
+    }
+    .anim-steam-1 { animation: steamRise 2.2s infinite ease-out; }
+    .anim-steam-2 { animation: steamRise 2.2s 0.9s infinite ease-out; }
+    .anim-code { animation: codeScroll 3.5s infinite linear; }
+    .anim-led { animation: ledPulse 1.4s infinite ease-in-out; }
+
+    /* Monkey Climbing Arm Swing */
+    @keyframes monkeyTailSway {
+      0%, 100% { transform: rotate(-6deg); }
+      50% { transform: rotate(8deg); }
+    }
+    .monkey-tail {
+      transform-origin: 24px 36px;
+      animation: monkeyTailSway 1.8s infinite ease-in-out;
+    }
+
+    /* Speaker Grille Pattern */
+    .speaker-grille {
+      background-image: radial-gradient(#09090b 2px, transparent 2px);
+      background-size: 7px 7px;
+    }
+
+    /* Tactile Rotary Knob */
+    .rotary-dial {
+      background: conic-gradient(from 180deg, #3f3f46, #18181b, #52525b, #18181b, #3f3f46);
+      box-shadow:
+        0 6px 12px rgba(0, 0, 0, 0.75),
+        inset 0 1px 2px rgba(255, 255, 255, 0.25);
+      transition: transform 0.35s cubic-bezier(0.34, 1.56, 0.64, 1);
+    }
+
+    /* Tactile Bezel Push Button */
+    .bezel-btn {
+      box-shadow:
+        0 3px 0 #09090b,
+        inset 0 1px 1px rgba(255, 255, 255, 0.15);
+      transition: all 0.12s ease;
+    }
+    .bezel-btn:active, .bezel-btn.active-ch {
+      transform: translateY(2px);
+      box-shadow:
+        0 1px 0 #09090b,
+        inset 0 0 8px rgba(74, 222, 128, 0.35);
+    }
+
+    /* Kinetic Ball Intro Stage Grid & Pulse Animations */
+    .intro-studio-grid {
+      background-color: #08090c;
+      background-image:
+        radial-gradient(circle at 50% 50%, rgba(34, 197, 94, 0.12) 0%, rgba(8, 9, 12, 0.96) 68%),
+        linear-gradient(to right, rgba(74, 222, 128, 0.045) 1px, transparent 1px),
+        linear-gradient(to bottom, rgba(74, 222, 128, 0.045) 1px, transparent 1px);
+      background-size: 100% 100%, 44px 44px, 44px 44px;
+    }
+
+    @keyframes igniteRingPulse {
+      0% { transform: translate(-50%, -50%) scale(0.88); opacity: 0.85; }
+      70% { transform: translate(-50%, -50%) scale(1.65); opacity: 0; }
+      100% { transform: translate(-50%, -50%) scale(1.65); opacity: 0; }
+    }
+
+    .ignite-pulse-ring {
+      animation: igniteRingPulse 1.8s cubic-bezier(0.22, 1, 0.36, 1) infinite;
+    }
+
+    @keyframes tvBoomReveal {
+      0% { opacity: 0; transform: scale(0.92); filter: brightness(2.6) contrast(1.3); }
+      55% { opacity: 1; transform: scale(1.015); filter: brightness(1.35) contrast(1.08); }
+      100% { opacity: 1; transform: scale(1); filter: brightness(1) contrast(1); }
+    }
+
+    .tv-boom-reveal {
+      animation: tvBoomReveal 0.65s cubic-bezier(0.16, 1, 0.3, 1) forwards;
+    }
+  </style>
+</head>
+<body class="min-h-screen text-zinc-100 flex flex-col items-center justify-center p-2 sm:p-4 md:p-6 font-sans">
+
+  <!-- ========================================================= -->
+  <!-- KINETIC BALL INTRO OVERLAY STAGE (4-CORNER RICOCHET)      -->
+  <!-- ========================================================= -->
+  <div id="introOverlay" class="fixed inset-0 z-50 intro-studio-grid flex items-center justify-center overflow-hidden transition-opacity duration-500">
+    
+    <!-- Full-Viewport Physics Canvas for Ball, Trails, Corner Ripples & Boom Particles -->
+    <canvas id="introCanvas" class="absolute inset-0 w-full h-full block"></canvas>
+
+    <!-- Corner Target Brackets (Visual Signifiers for 4-Corner Hits) -->
+    <div id="corner-tl" class="pointer-events-none fixed top-4 left-4 w-7 h-7 border-t-2 border-l-2 border-emerald-500/35 rounded-tl-lg transition-all duration-150"></div>
+    <div id="corner-tr" class="pointer-events-none fixed top-4 right-4 w-7 h-7 border-t-2 border-r-2 border-emerald-500/35 rounded-tr-lg transition-all duration-150"></div>
+    <div id="corner-br" class="pointer-events-none fixed bottom-4 right-4 w-7 h-7 border-b-2 border-r-2 border-emerald-500/35 rounded-br-lg transition-all duration-150"></div>
+    <div id="corner-bl" class="pointer-events-none fixed bottom-4 left-4 w-7 h-7 border-b-2 border-l-2 border-emerald-500/35 rounded-bl-lg transition-all duration-150"></div>
+
+    <!-- Top Intro Telemetry & Skip / Replay Controls -->
+    <div class="fixed top-4 left-1/2 -translate-x-1/2 z-20 flex items-center gap-3 px-4 py-1.5 rounded-full bg-zinc-950/85 border border-emerald-500/30 backdrop-blur-md font-mono text-[11px] text-zinc-300 shadow-xl">
+      <span class="w-2 h-2 rounded-full bg-emerald-400 animate-pulse"></span>
+      <span id="introStatusText">KINETIC_BOOT // CALIBRATING CORNERS...</span>
+      <button onclick="skipIntroInstant()" class="ml-1 px-2 py-0.5 rounded bg-zinc-900 hover:bg-zinc-800 border border-zinc-700 text-[10px] text-zinc-400 hover:text-emerald-300 transition cursor-pointer">
+        SKIP &raquo;
+      </button>
+    </div>
+
+    <!-- Interactive Center Hitbox & "CLICK TO IGNITE" Prompt (Revealed Once Ball Settles) -->
+    <div id="ignitePromptWrapper" class="hidden fixed left-1/2 top-1/2 -translate-x-1/2 -translate-y-1/2 z-30 flex flex-col items-center justify-center">
+      <!-- Expanding Sonar Ring -->
+      <div class="ignite-pulse-ring pointer-events-none absolute left-1/2 top-1/2 w-28 h-28 rounded-full border-2 border-emerald-400/75"></div>
+      
+      <!-- Invisible/Magnetic Interactive Click Target Directly Over the Settled Ball -->
+      <button id="igniteBallBtn" onclick="triggerBallBoom()" aria-label="Click glowing energy orb to launch portfolio"
+              class="group relative w-24 h-24 rounded-full cursor-pointer focus:outline-none flex items-center justify-center transition-transform duration-200 hover:scale-110 active:scale-95">
+        <span class="sr-only">Click to Ignite</span>
+      </button>
+
+      <!-- Floating Callout Badge Below the Settled Ball -->
+      <button onclick="triggerBallBoom()" class="mt-5 px-4 py-1.5 rounded-full bg-zinc-950/90 hover:bg-emerald-950/90 border border-emerald-400/60 text-emerald-300 font-mono text-xs font-bold tracking-widest shadow-[0_0_25px_rgba(74,222,128,0.35)] transition transform hover:-translate-y-0.5 cursor-pointer animate-bounce">
+        [ CLICK TO IGNITE ]
+      </button>
+    </div>
+
+    <!-- White/Phosphor Screen Flash Layer for the BOOM Detonation -->
+    <div id="boomFlashLayer" class="pointer-events-none fixed inset-0 z-40 bg-emerald-200 opacity-0 transition-opacity duration-300"></div>
+  </div>
+
+  <!-- Ambient Top Hint Bar -->
+  <div id="mainAppContainer" class="w-full flex flex-col items-center opacity-0 pointer-events-none transition-opacity duration-300">
+  <div class="w-full max-w-6xl flex flex-wrap items-center justify-between gap-2 mb-2 px-2 text-xs font-mono text-zinc-400">
+    <div class="flex items-center gap-2">
+      <span class="inline-block w-2 h-2 rounded-full bg-emerald-400 animate-ping"></span>
+      <span>TRINITRON-DEV // MODEL JO-254</span>
+    </div>
+    <div class="flex items-center gap-2 sm:gap-3">
+      <span class="hidden md:inline text-zinc-500">TIP: USE DIALS, CHANNEL BUTTONS, OR KEYS [1-4]</span>
+      <button onclick="openDeployModal()" title="Get Live GitHub Pages URL & Export Code" class="flex items-center gap-1.5 px-3 py-1 rounded-full bg-emerald-500 hover:bg-emerald-400 text-zinc-950 font-extrabold transition shadow-lg shadow-emerald-500/25 cursor-pointer">
+        <span>🚀</span>
+        <span>DEPLOY LIVE</span>
+      </button>
+      <button onclick="replayBallIntro()" title="Replay 4-Corner Kinetic Ball Intro" class="flex items-center gap-1.5 px-2.5 py-1 rounded-full bg-zinc-900/90 border border-amber-500/40 hover:border-amber-400 text-amber-300 hover:text-amber-200 transition cursor-pointer">
+        <span>⚡</span>
+        <span>REPLAY INTRO</span>
+      </button>
+      <button id="audioToggleBtn" onclick="toggleAudio()" class="flex items-center gap-1.5 px-2.5 py-1 rounded-full bg-zinc-900/90 border border-zinc-700/80 hover:border-emerald-500/60 text-zinc-300 hover:text-emerald-400 transition cursor-pointer">
+        <span id="audioIcon">🔇</span>
+        <span id="audioLabel">SFX: OFF</span>
+      </button>
+    </div>
+  </div>
+
+  <!-- ========================================================= -->
+  <!-- VINTAGE WOODGRAIN CRT TELEVISION HARDWARE CHASSIS         -->
+  <!-- ========================================================= -->
+  <main class="tv-wood-casing w-full max-w-6xl rounded-[32px] p-3 sm:p-5 md:p-6 border border-amber-900/40 relative">
+    
+    <!-- Top Chrome Trim Strip -->
+    <div class="h-1.5 w-full rounded-full bg-gradient-to-r from-zinc-700 via-zinc-400 to-zinc-700 opacity-40 mb-3"></div>
+
+    <!-- Main TV Layout: Left CRT Viewport + Right Control Deck -->
+    <div class="tv-inner-bezel rounded-[24px] p-3 sm:p-4 md:p-5 border border-zinc-700/60 flex flex-col lg:flex-row gap-4 md:gap-5">
+      
+      <!-- ===================================================== -->
+      <!-- LEFT / CENTER: CURVED CRT GLASS VIEWPORT              -->
+      <!-- ===================================================== -->
+      <div class="relative flex-1 min-h-[540px] sm:min-h-[600px] lg:h-[650px] crt-glass-frame border-4 border-zinc-950 flex flex-col">
+        
+        <!-- CRT Power & Static Overlay Layers -->
+        <div id="crtContentWrapper" class="relative w-full h-full flex flex-col crt-power-on">
+          
+          <!-- Top CRT OSD (On-Screen Display) Status Header -->
+          <header class="z-20 flex flex-wrap items-center justify-between gap-2 px-4 sm:px-6 py-2.5 bg-emerald-950/30 border-b border-emerald-500/20 backdrop-blur-sm font-mono text-xs">
+            <div class="flex items-center gap-2.5">
+              <span id="osdChannelBadge" class="px-2 py-0.5 rounded bg-emerald-500/20 border border-emerald-400/50 text-emerald-300 font-bold tracking-wider phosphor-text">
+                CH 01 // HOME
+              </span>
+              <span class="hidden sm:inline text-emerald-500/80">AV-IN • 60Hz</span>
+            </div>
+            
+            <!-- Quick In-Screen Navigation Pills (Great for Mobile/Touch) -->
+            <nav class="flex items-center gap-1 sm:gap-1.5" aria-label="In-screen channel selector">
+              <button onclick="switchChannel(1)" data-ch-pill="1" class="ch-pill px-2 py-1 rounded text-[11px] font-bold bg-emerald-500 text-zinc-950 transition cursor-pointer">01:HOME</button>
+              <button onclick="switchChannel(2)" data-ch-pill="2" class="ch-pill px-2 py-1 rounded text-[11px] font-bold bg-zinc-900/80 text-emerald-400/80 hover:text-emerald-300 border border-emerald-500/20 transition cursor-pointer">02:WORK</button>
+              <button onclick="switchChannel(3)" data-ch-pill="3" class="ch-pill px-2 py-1 rounded text-[11px] font-bold bg-zinc-900/80 text-emerald-400/80 hover:text-emerald-300 border border-emerald-500/20 transition cursor-pointer">03:STACK</button>
+              <button onclick="switchChannel(4)" data-ch-pill="4" class="ch-pill px-2 py-1 rounded text-[11px] font-bold bg-zinc-900/80 text-emerald-400/80 hover:text-emerald-300 border border-emerald-500/20 transition cursor-pointer">04:PING</button>
+            </nav>
+
+            <div class="hidden md:flex items-center gap-2 text-emerald-400/80">
+              <span id="liveClock">04:19 EAT</span>
+            </div>
+          </header>
+
+          <!-- Scrollable TV Viewport Area + Right-Edge Vine-Climbing Monkey -->
+          <div class="relative flex-1 overflow-hidden flex">
+            
+            <!-- Main Scrollable Screen Content -->
+            <div id="tvScrollContainer" class="crt-scroll flex-1 overflow-y-auto px-4 sm:px-7 py-5 sm:py-6 pr-12 sm:pr-16 space-y-8 scroll-smooth">
+              
+              <!-- ================================================= -->
+              <!-- CHANNEL 01: HOME / HERO TERMINAL                  -->
+              <!-- ================================================= -->
+              <section id="channel-1" class="channel-view space-y-6">
+                
+                <!-- Live Nairobi Status Badge -->
+                <div class="inline-flex items-center gap-2.5 px-4 py-1.5 rounded-full bg-emerald-950/90 border border-emerald-400/50 text-emerald-200 text-xs sm:text-sm font-mono shadow-lg">
+                  <span class="relative flex h-2.5 w-2.5">
+                    <span class="animate-ping absolute inline-flex h-full w-full rounded-full bg-emerald-400 opacity-75"></span>
+                    <span class="relative inline-flex rounded-full h-2.5 w-2.5 bg-emerald-400"></span>
+                  </span>
+                  <span>Full-Stack &amp; Android Dev • Kenyan 🇰🇪</span>
+                </div>
+
+                <!-- Hero Grid: Left Typography & CTA + Right Animated Dev Desk -->
+                <div class="grid grid-cols-1 xl:grid-cols-12 gap-6 items-center">
+                  
+                  <!-- Left Column: Bold Identity & Terminal Intro -->
+                  <div class="xl:col-span-7 space-y-4">
+                    <div class="font-mono text-xs sm:text-sm text-amber-300 font-bold tracking-wider uppercase amber-text">
+                      &gt; WHOAMI // @JUANIX1 • @JULIAS254 • 0758543572
+                    </div>
+                    
+                    <h1 class="text-4xl sm:text-5xl md:text-6xl font-extrabold tracking-tight text-white leading-[1.05] phosphor-text">
+                      JULIUS<br/>
+                      <span class="text-transparent bg-clip-text bg-gradient-to-r from-emerald-300 via-teal-200 to-amber-300">
+                        OTHIAMBO
+                      </span>
+                    </h1>
+
+                    <p class="text-zinc-100 text-base sm:text-lg leading-relaxed max-w-xl font-normal">
+                      Kenyan software engineer crafting crisp <span class="text-emerald-300 font-semibold">Android &amp; Full-Stack Web</span> applications—building platforms like <span class="text-amber-300 font-semibold">Kazi Fasi</span>, <span class="text-cyan-300 font-semibold">Realwood Furnishers</span>, and <span class="text-emerald-300 font-semibold">The Four</span>.
+                    </p>
+
+                    <!-- Glassmorphic Retro Social & Direct Contact Cards (GitHub, TikTok, Mobile/WhatsApp) -->
+                    <div class="pt-1 flex flex-wrap items-center gap-3">
+                      <!-- GitHub Hover Card -->
+                      <a href="https://github.com/juanix1" target="_blank" rel="noopener noreferrer" aria-label="GitHub juanix1"
+                         class="group relative flex items-center gap-2 px-3.5 h-12 rounded-2xl bg-zinc-900/90 hover:bg-emerald-500/25 border border-emerald-400/35 hover:border-emerald-300 transition-all duration-300 hover:-translate-y-1 shadow-lg">
+                        <svg class="w-5 h-5 text-emerald-300 transition" fill="currentColor" viewBox="0 0 24 24">
+                          <path fill-rule="evenodd" clip-rule="evenodd" d="M12 2C6.477 2 2 6.484 2 12.017c0 4.425 2.865 8.18 6.839 9.504.5.092.682-.217.682-.483 0-.237-.008-.868-.013-1.703-2.782.605-3.369-1.343-3.369-1.343-.454-1.158-1.11-1.466-1.11-1.466-.908-.62.069-.608.069-.608 1.003.07 1.53 1.032 1.53 1.032.892 1.53 2.341 1.088 2.91.832.092-.647.35-1.088.636-1.338-2.22-.253-4.555-1.113-4.555-4.951 0-1.093.39-1.988 1.029-2.688-.103-.253-.446-1.272.098-2.65 0 0 .84-.27 2.75 1.026A9.564 9.564 0 0112 6.844c.85.004 1.705.115 2.504.337 1.909-1.296 2.747-1.027 2.747-1.027.546 1.379.202 2.398.1 2.651.64.7 1.028 1.595 1.028 2.688 0 3.848-2.339 4.695-4.566 4.943.359.309.678.92.678 1.855 0 1.338-.012 2.419-.012 2.747 0 .268.18.58.688.482A10.019 10.019 0 0022 12.017C22 6.484 17.522 2 12 2z"/>
+                        </svg>
+                        <span class="font-mono text-xs font-bold text-zinc-100">juanix1</span>
+                      </a>
+
+                      <!-- TikTok Hover Card -->
+                      <a href="https://www.tiktok.com/@julias254" target="_blank" rel="noopener noreferrer" aria-label="TikTok @julias254"
+                         class="group relative flex items-center gap-2 px-3.5 h-12 rounded-2xl bg-zinc-900/90 hover:bg-cyan-500/25 border border-cyan-400/35 hover:border-cyan-300 transition-all duration-300 hover:-translate-y-1 shadow-lg">
+                        <svg class="w-5 h-5 text-cyan-300 transition" fill="currentColor" viewBox="0 0 24 24">
+                          <path d="M19.59 6.69a4.83 4.83 0 0 1-3.77-4.25V2h-3.45v13.67a2.89 2.89 0 0 1-5.2 1.74 2.89 2.89 0 0 1 2.31-4.64 2.93 2.93 0 0 1 .88.13V9.4a6.84 6.84 0 0 0-1-.05A6.33 6.33 0 0 0 5 20.1a6.34 6.34 0 0 0 10.86-4.43v-7a8.16 8.16 0 0 0 4.77 1.52v-3.4a4.85 4.85 0 0 1-1-.1z"/>
+                        </svg>
+                        <span class="font-mono text-xs font-bold text-zinc-100">@julias254</span>
+                      </a>
+
+                      <!-- WhatsApp / Mobile Hover Card -->
+                      <a href="https://wa.me/254758543572?text=Habari%20Julius!%20Checked%20out%20your%20retro%20portfolio." target="_blank" rel="noopener noreferrer" aria-label="WhatsApp 0758543572"
+                         class="group relative flex items-center gap-2 px-3.5 h-12 rounded-2xl bg-zinc-900/90 hover:bg-green-500/25 border border-green-400/35 hover:border-green-300 transition-all duration-300 hover:-translate-y-1 shadow-lg">
+                        <svg class="w-5 h-5 text-green-300 transition" fill="currentColor" viewBox="0 0 24 24">
+                          <path d="M12.031 2c-5.516 0-9.969 4.453-9.969 9.969 0 1.76.459 3.479 1.331 4.996L2 22l5.184-1.359a9.922 9.922 0 0 0 4.847 1.26h.004c5.515 0 9.968-4.453 9.968-9.969A9.93 9.93 0 0 0 19.08 4.92 9.918 9.918 0 0 0 12.031 2zm5.821 14.129c-.246.693-1.428 1.326-1.979 1.409-.506.076-1.147.108-1.852-.116-.428-.136-.977-.318-1.682-.622-2.961-1.278-4.895-4.262-5.043-4.459-.148-.197-1.205-1.603-1.205-3.058 0-1.455.762-2.17 1.033-2.466.271-.296.591-.37.788-.37.197 0 .394.002.566.01.182.009.426-.069.666.508.246.591.837 2.046.911 2.194.074.148.123.321.025.518-.099.197-.148.32-.296.493-.148.173-.311.386-.444.518-.148.148-.302.309-.13.605.173.296.767 1.265 1.647 2.049 1.132 1.009 2.086 1.322 2.382 1.47.296.148.468.123.641-.074.173-.197.739-.863.936-1.159.197-.296.394-.247.665-.148.271.099 1.725.814 2.021.962.296.148.493.222.567.345.074.124.074.715-.172 1.408z"/>
+                        </svg>
+                        <span class="font-mono text-xs font-bold text-zinc-100">0758543572</span>
+                      </a>
+
+                      <button onclick="switchChannel(2)" class="px-4 py-3 rounded-2xl bg-emerald-400 hover:bg-emerald-300 text-zinc-950 font-extrabold text-xs sm:text-sm font-mono tracking-wide transition shadow-lg shadow-emerald-500/25 cursor-pointer">
+                        VIEW PROJECTS &rarr;
+                      </button>
+                    </div>
+                  </div>
+
+                  <!-- Right Column: Continuous CSS/SVG Animated Developer Typing at Dual-Monitor Desk -->
+                  <div class="xl:col-span-5 flex justify-center">
+                    <div class="w-full max-w-[330px] rounded-2xl bg-gradient-to-b from-emerald-950/35 to-zinc-950/90 border border-emerald-500/25 p-3 shadow-inner relative">
+                      <div class="flex items-center justify-between text-[10px] font-mono text-emerald-400/70 mb-1 px-1">
+                        <span>WORKSTATION_CAM_01</span>
+                        <span class="text-amber-400">● REC</span>
+                      </div>
+                      
+                      <!-- Self-Contained Animated SVG Scene -->
+                      <svg viewBox="0 0 280 220" class="w-full h-auto rounded-xl bg-[#070d0a]" role="img" aria-label="Animated developer typing at dual-monitor desk">
+                        <defs>
+                          <radialGradient id="monitorGlow" cx="50%" cy="50%" r="55%">
+                            <stop offset="0%" stop-color="#22c55e" stop-opacity="0.28"/>
+                            <stop offset="100%" stop-color="#070d0a" stop-opacity="0"/>
+                          </radialGradient>
+                          <linearGradient id="deskGrad" x1="0" y1="0" x2="0" y2="1">
+                            <stop offset="0%" stop-color="#3f2718"/>
+                            <stop offset="100%" stop-color="#1f120a"/>
+                          </linearGradient>
+                          <clipPath id="leftScreenClip">
+                            <rect x="36" y="54" width="84" height="54" rx="4"/>
+                          </clipPath>
+                          <clipPath id="rightScreenClip">
+                            <rect x="156" y="50" width="88" height="58" rx="4"/>
+                          </clipPath>
+                        </defs>
+
+                        <!-- Ambient Glow Behind Monitors -->
+                        <ellipse cx="140" cy="86" rx="125" ry="68" fill="url(#monitorGlow)"/>
+
+                        <!-- Background Window / Nairobi Night Skyline Silhouette -->
+                        <rect x="24" y="18" width="232" height="110" rx="8" fill="#0b1511" stroke="#1e3a2f" stroke-width="1.5"/>
+                        <rect x="38" y="68" width="16" height="60" fill="#10241c"/>
+                        <rect x="60" y="52" width="22" height="76" fill="#132b21"/>
+                        <rect x="195" y="45" width="20" height="83" fill="#10241c"/>
+                        <rect x="220" y="64" width="18" height="64" fill="#132b21"/>
+                        <!-- Stars -->
+                        <circle cx="96" cy="34" r="1.2" fill="#4ade80" opacity="0.6"/>
+                        <circle cx="148" cy="28" r="1.5" fill="#fbbf24" opacity="0.7"/>
+                        <circle cx="178" cy="38" r="1" fill="#4ade80" opacity="0.5"/>
+
+                        <!-- Left Monitor (Code Terminal) -->
+                        <rect x="32" y="50" width="92" height="62" rx="6" fill="#18181b" stroke="#4ade80" stroke-width="1.5"/>
+                        <rect x="36" y="54" width="84" height="54" rx="4" fill="#050b08"/>
+                        <g clip-path="url(#leftScreenClip)">
+                          <g class="anim-code">
+                            <rect x="42" y="60" width="38" height="3.5" rx="1.5" fill="#4ade80"/>
+                            <rect x="48" y="68" width="54" height="3.5" rx="1.5" fill="#38bdf8"/>
+                            <rect x="48" y="76" width="44" height="3.5" rx="1.5" fill="#fbbf24"/>
+                            <rect x="42" y="84" width="62" height="3.5" rx="1.5" fill="#4ade80"/>
+                            <rect x="48" y="92" width="34" height="3.5" rx="1.5" fill="#a78bfa"/>
+                            <rect x="42" y="100" width="50" height="3.5" rx="1.5" fill="#4ade80"/>
+                            <rect x="48" y="108" width="58" height="3.5" rx="1.5" fill="#38bdf8"/>
+                            <rect x="42" y="116" width="40" height="3.5" rx="1.5" fill="#fbbf24"/>
+                          </g>
+                        </g>
+                        <!-- Left Monitor Stand -->
+                        <rect x="72" y="112" width="12" height="22" fill="#27272a"/>
+                        <rect x="60" y="132" width="36" height="4" rx="2" fill="#3f3f46"/>
+
+                        <!-- Right Monitor (Android Jetpack Compose UI Preview) -->
+                        <rect x="152" y="46" width="96" height="66" rx="6" fill="#18181b" stroke="#38bdf8" stroke-width="1.5"/>
+                        <rect x="156" y="50" width="88" height="58" rx="4" fill="#061018"/>
+                        <g clip-path="url(#rightScreenClip)">
+                          <!-- Phone Frame Preview Inside Right Monitor -->
+                          <rect x="184" y="54" width="32" height="50" rx="5" fill="#0f172a" stroke="#38bdf8" stroke-width="1.2"/>
+                          <rect x="189" y="61" width="22" height="10" rx="2" fill="#22c55e" opacity="0.85"/>
+                          <rect x="189" y="74" width="22" height="6" rx="1.5" fill="#38bdf8" opacity="0.6"/>
+                          <rect x="189" y="83" width="15" height="6" rx="1.5" fill="#f59e0b" opacity="0.8"/>
+                          <circle cx="200" cy="97" r="3" fill="#4ade80"/>
+                        </g>
+                        <!-- Right Monitor Stand -->
+                        <rect x="194" y="112" width="12" height="22" fill="#27272a"/>
+                        <rect x="182" y="132" width="36" height="4" rx="2" fill="#3f3f46"/>
+
+                        <!-- Desk Surface -->
+                        <rect x="12" y="136" width="256" height="14" rx="4" fill="url(#deskGrad)" stroke="#5c3a24" stroke-width="1"/>
+                        <rect x="22" y="150" width="236" height="68" fill="#090d0b"/>
+
+                        <!-- Coffee Mug + Rising Steam -->
+                        <g>
+                          <path class="anim-steam-1" d="M236 121 Q233 115 237 110" stroke="#a7f3d0" stroke-width="1.5" fill="none" stroke-linecap="round"/>
+                          <path class="anim-steam-2" d="M242 121 Q245 115 241 110" stroke="#a7f3d0" stroke-width="1.5" fill="none" stroke-linecap="round"/>
+                          <rect x="231" y="123" width="14" height="13" rx="2" fill="#f59e0b"/>
+                          <path d="M245 126 h3 a2 2 0 0 1 0 6 h-3" stroke="#f59e0b" stroke-width="2" fill="none"/>
+                        </g>
+
+                        <!-- Mechanical Keyboard -->
+                        <polygon points="104,135 178,135 184,142 98,142" fill="#27272a" stroke="#4ade80" stroke-width="0.8"/>
+
+                        <!-- Developer Character (Back/Over-Shoulder View Typing) -->
+                        <!-- Hoodie Torso -->
+                        <path d="M106 218 C106 164, 114 148, 141 148 C168 148, 176 164, 176 218 Z" fill="#14532d" stroke="#22c55e" stroke-width="1.5"/>
+                        <!-- Hoodie Center Seam & Code Emblem -->
+                        <line x1="141" y1="154" x2="141" y2="218" stroke="#052e16" stroke-width="2"/>
+                        <text x="148" y="182" fill="#4ade80" font-family="monospace" font-size="9" font-weight="bold">&lt;/&gt;</text>
+
+                        <!-- Animated Typing Left & Right Arms -->
+                        <path class="anim-arm-left" d="M114 162 Q102 146 122 138" stroke="#166534" stroke-width="11" stroke-linecap="round" fill="none"/>
+                        <path class="anim-arm-right" d="M168 162 Q180 146 160 138" stroke="#166534" stroke-width="11" stroke-linecap="round" fill="none"/>
+
+                        <!-- Animated Head & Headphones -->
+                        <g class="anim-head">
+                          <!-- Head -->
+                          <circle cx="141" cy="116" r="21" fill="#3b2314"/>
+                          <!-- Locs / Afro Textured Crown -->
+                          <path d="M120 115 C118 93, 164 93, 162 115 C158 103, 124 103, 120 115 Z" fill="#111827"/>
+                          <circle cx="127" cy="99" r="6" fill="#111827"/>
+                          <circle cx="141" cy="96" r="7" fill="#111827"/>
+                          <circle cx="155" cy="99" r="6" fill="#111827"/>
+                          <!-- Studio Headphones -->
+                          <path d="M118 115 C118 90, 164 90, 164 115" stroke="#52525b" stroke-width="4" fill="none"/>
+                          <rect x="114" y="109" width="7" height="15" rx="3.5" fill="#22c55e"/>
+                          <rect x="161" y="109" width="7" height="15" rx="3.5" fill="#22c55e"/>
+                        </g>
+                      </svg>
+                    </div>
+                  </div>
+                </div>
+
+                <!-- Quick Terminal System Diagnostics Strip -->
+                <div class="grid grid-cols-2 sm:grid-cols-4 gap-3 pt-2 font-mono">
+                  <div class="p-3.5 rounded-xl bg-zinc-900/90 border border-emerald-500/30">
+                    <div class="text-xs text-zinc-300">FULL NAME</div>
+                    <div class="text-sm sm:text-base font-bold text-emerald-300 mt-0.5">Julius Othiambo</div>
+                  </div>
+                  <div class="p-3.5 rounded-xl bg-zinc-900/90 border border-emerald-500/30">
+                    <div class="text-xs text-zinc-300">NATIONALITY</div>
+                    <div class="text-sm sm:text-base font-bold text-amber-300 mt-0.5">Kenyan 🇰🇪</div>
+                  </div>
+                  <div class="p-3.5 rounded-xl bg-zinc-900/90 border border-emerald-500/30">
+                    <div class="text-xs text-zinc-300">DIRECT MOBILE</div>
+                    <div class="text-sm sm:text-base font-bold text-cyan-300 mt-0.5">0758543572</div>
+                  </div>
+                  <div class="p-3.5 rounded-xl bg-zinc-900/90 border border-emerald-500/30">
+                    <div class="text-xs text-zinc-300">FEATURED BUILDS</div>
+                    <div class="text-sm sm:text-base font-bold text-emerald-300 mt-0.5">3 Flagship Apps</div>
+                  </div>
+                </div>
+              </section>
+
+              <!-- ================================================= -->
+              <!-- CHANNEL 02: PROJECTS SHOWCASE                     -->
+              <!-- ================================================= -->
+              <section id="channel-2" class="channel-view hidden space-y-5">
+                <div class="flex flex-wrap items-end justify-between gap-2 border-b border-emerald-500/30 pb-3">
+                  <div>
+                    <span class="font-mono text-xs text-amber-300 font-bold uppercase tracking-widest">CH 02 // ARCHIVE BROADCAST</span>
+                    <h2 class="text-2xl sm:text-3xl font-extrabold text-white phosphor-text">Featured Projects</h2>
+                  </div>
+                  <span class="font-mono text-xs text-emerald-300">CLICK ANY CARD FOR DETAILS</span>
+                </div>
+
+                <!-- 3 Featured Project Cards: Kazi Fasi, Realwood Furnishers, The Four -->
+                <div class="grid grid-cols-1 md:grid-cols-3 gap-4">
+                  
+                  <!-- Card 1: Kazi Fasi -->
+                  <article onclick="openProjectModal('kazifasi')" class="group rounded-2xl bg-zinc-900/95 hover:bg-emerald-950/45 border border-emerald-400/35 hover:border-emerald-300 p-5 transition-all duration-300 cursor-pointer flex flex-col justify-between shadow-lg hover:-translate-y-1">
+                    <div>
+                      <div class="flex items-center justify-between gap-2 mb-3">
+                        <span class="px-2.5 py-0.5 rounded-md bg-emerald-500/20 border border-emerald-400/40 text-emerald-200 font-mono text-xs font-bold">
+                          GIG &amp; WORK HUB
+                        </span>
+                        <span class="font-mono text-xs text-emerald-300 group-hover:translate-x-0.5 transition">[OPEN &rarr;]</span>
+                      </div>
+                      <h3 class="text-xl font-extrabold text-white group-hover:text-emerald-300 transition">Kazi Fasi</h3>
+                      <p class="text-sm text-zinc-200 mt-2.5 leading-relaxed">
+                        Fast job &amp; gig discovery platform built to connect skilled Kenyan workers, freelancers, and local businesses with instant task matching and M-Pesa escrow payouts.
+                      </p>
+                    </div>
+                    <div class="mt-4 pt-3 border-t border-zinc-700/80 flex flex-wrap items-center justify-between gap-2">
+                      <div class="flex flex-wrap gap-1.5 font-mono text-[11px] text-zinc-200">
+                        <span class="px-2 py-0.5 rounded bg-zinc-800 border border-zinc-600">React</span>
+                        <span class="px-2 py-0.5 rounded bg-zinc-800 border border-zinc-600">Node.js</span>
+                        <span class="px-2 py-0.5 rounded bg-zinc-800 border border-zinc-600">M-Pesa API</span>
+                      </div>
+                      <a href="https://github.com/juanix1" target="_blank" rel="noopener noreferrer" onclick="event.stopPropagation()" class="text-xs font-mono font-bold text-emerald-300 hover:underline">
+                        GitHub &nearr;
+                      </a>
+                    </div>
+                  </article>
+
+                  <!-- Card 2: Realwood Furnishers -->
+                  <article onclick="openProjectModal('realwood')" class="group rounded-2xl bg-zinc-900/95 hover:bg-amber-950/40 border border-amber-400/35 hover:border-amber-300 p-5 transition-all duration-300 cursor-pointer flex flex-col justify-between shadow-lg hover:-translate-y-1">
+                    <div>
+                      <div class="flex items-center justify-between gap-2 mb-3">
+                        <span class="px-2.5 py-0.5 rounded-md bg-amber-500/20 border border-amber-400/40 text-amber-200 font-mono text-xs font-bold">
+                          3D SHOWROOM
+                        </span>
+                        <span class="font-mono text-xs text-amber-300 group-hover:translate-x-0.5 transition">[OPEN &rarr;]</span>
+                      </div>
+                      <h3 class="text-xl font-extrabold text-white group-hover:text-amber-300 transition">Realwood Furnishers</h3>
+                      <p class="text-sm text-zinc-200 mt-2.5 leading-relaxed">
+                        Interactive hardwood furniture storefront &amp; custom configurator showcasing handcrafted Kenyan timber pieces with live finish previews, custom sizing, and deposit checkout.
+                      </p>
+                    </div>
+                    <div class="mt-4 pt-3 border-t border-zinc-700/80 flex flex-wrap items-center justify-between gap-2">
+                      <div class="flex flex-wrap gap-1.5 font-mono text-[11px] text-zinc-200">
+                        <span class="px-2 py-0.5 rounded bg-zinc-800 border border-zinc-600">TypeScript</span>
+                        <span class="px-2 py-0.5 rounded bg-zinc-800 border border-zinc-600">3D Preview</span>
+                        <span class="px-2 py-0.5 rounded bg-zinc-800 border border-zinc-600">Supabase</span>
+                      </div>
+                      <a href="https://www.tiktok.com/@julias254" target="_blank" rel="noopener noreferrer" onclick="event.stopPropagation()" class="text-xs font-mono font-bold text-amber-300 hover:underline">
+                        @julias254 &nearr;
+                      </a>
+                    </div>
+                  </article>
+
+                  <!-- Card 3: The Four -->
+                  <article onclick="openProjectModal('thefour')" class="group rounded-2xl bg-zinc-900/95 hover:bg-cyan-950/40 border border-cyan-400/35 hover:border-cyan-300 p-5 transition-all duration-300 cursor-pointer flex flex-col justify-between shadow-lg hover:-translate-y-1">
+                    <div>
+                      <div class="flex items-center justify-between gap-2 mb-3">
+                        <span class="px-2.5 py-0.5 rounded-md bg-cyan-500/20 border border-cyan-400/40 text-cyan-200 font-mono text-xs font-bold">
+                          CORE SYSTEM
+                        </span>
+                        <span class="font-mono text-xs text-cyan-300 group-hover:translate-x-0.5 transition">[OPEN &rarr;]</span>
+                      </div>
+                      <h3 class="text-xl font-extrabold text-white group-hover:text-cyan-300 transition">The Four</h3>
+                      <p class="text-sm text-zinc-200 mt-2.5 leading-relaxed">
+                        Unified four-pillar productivity &amp; collaborative workspace suite integrating tasks, real-time messaging, analytics, and automated workflows into one cohesive app.
+                      </p>
+                    </div>
+                    <div class="mt-4 pt-3 border-t border-zinc-700/80 flex flex-wrap items-center justify-between gap-2">
+                      <div class="flex flex-wrap gap-1.5 font-mono text-[11px] text-zinc-200">
+                        <span class="px-2 py-0.5 rounded bg-zinc-800 border border-zinc-600">Kotlin</span>
+                        <span class="px-2 py-0.5 rounded bg-zinc-800 border border-zinc-600">React</span>
+                        <span class="px-2 py-0.5 rounded bg-zinc-800 border border-zinc-600">Full-Stack</span>
+                      </div>
+                      <a href="https://github.com/juanix1" target="_blank" rel="noopener noreferrer" onclick="event.stopPropagation()" class="text-xs font-mono font-bold text-cyan-300 hover:underline">
+                        GitHub &nearr;
+                      </a>
+                    </div>
+                  </article>
+
+                </div>
+              </section>
+
+              <!-- ================================================= -->
+              <!-- CHANNEL 03: SKILLS & STACK MATRIX                 -->
+              <!-- ================================================= -->
+              <section id="channel-3" class="channel-view hidden space-y-6">
+                <div class="flex flex-wrap items-end justify-between gap-2 border-b border-emerald-500/20 pb-3">
+                  <div>
+                    <span class="font-mono text-xs text-amber-400 uppercase tracking-widest">CH 03 // SYSTEM CAPABILITIES</span>
+                    <h2 class="text-2xl sm:text-3xl font-extrabold text-white phosphor-text">Technical Stack Matrix</h2>
+                  </div>
+                  <span class="font-mono text-xs text-emerald-400/80">VERIFIED PRODUCTION TOOLCHAIN</span>
+                </div>
+
+                <div class="grid grid-cols-1 md:grid-cols-3 gap-4">
+                  
+                  <!-- Pillar 1: Mobile -->
+                  <div class="rounded-2xl bg-zinc-950/85 border border-emerald-500/30 p-5 space-y-4">
+                    <div class="flex items-center gap-2.5">
+                      <div class="w-9 h-9 rounded-xl bg-emerald-500/15 border border-emerald-400/40 flex items-center justify-center text-emerald-300 font-mono font-bold">
+                        01
+                      </div>
+                      <div>
+                        <h3 class="font-bold text-white text-lg">Mobile Engineering</h3>
+                        <p class="text-[11px] font-mono text-emerald-400/80">NATIVE ANDROID ECOSYSTEM</p>
+                      </div>
+                    </div>
+
+                    <ul class="space-y-3 font-mono text-xs">
+                      <li class="space-y-1">
+                        <div class="flex justify-between text-zinc-200"><span>Kotlin (Coroutines / Flow)</span><span class="text-emerald-400">96%</span></div>
+                        <div class="h-1.5 w-full bg-zinc-900 rounded-full overflow-hidden"><div class="h-full bg-emerald-400 rounded-full" style="width:96%"></div></div>
+                      </li>
+                      <li class="space-y-1">
+                        <div class="flex justify-between text-zinc-200"><span>Jetpack Compose</span><span class="text-emerald-400">94%</span></div>
+                        <div class="h-1.5 w-full bg-zinc-900 rounded-full overflow-hidden"><div class="h-full bg-emerald-400 rounded-full" style="width:94%"></div></div>
+                      </li>
+                      <li class="space-y-1">
+                        <div class="flex justify-between text-zinc-200"><span>Material 3 &amp; Custom UI</span><span class="text-emerald-400">92%</span></div>
+                        <div class="h-1.5 w-full bg-zinc-900 rounded-full overflow-hidden"><div class="h-full bg-emerald-400 rounded-full" style="width:92%"></div></div>
+                      </li>
+                      <li class="pt-2 text-[11px] text-zinc-400 leading-relaxed">
+                        Android 14 Telecom APIs, Room DB, WorkManager, Accessibility &amp; Custom Launcher Services.
+                      </li>
+                    </ul>
+                  </div>
+
+                  <!-- Pillar 2: Full-Stack -->
+                  <div class="rounded-2xl bg-zinc-950/85 border border-cyan-500/30 p-5 space-y-4">
+                    <div class="flex items-center gap-2.5">
+                      <div class="w-9 h-9 rounded-xl bg-cyan-500/15 border border-cyan-400/40 flex items-center justify-center text-cyan-300 font-mono font-bold">
+                        02
+                      </div>
+                      <div>
+                        <h3 class="font-bold text-white text-lg">Full-Stack Web</h3>
+                        <p class="text-[11px] font-mono text-cyan-400/80">REACTIVE UI &amp; DATA LAYER</p>
+                      </div>
+                    </div>
+
+                    <div class="flex flex-wrap gap-2 pt-1 font-mono text-xs">
+                      <span class="px-3 py-1.5 rounded-xl bg-cyan-950/60 border border-cyan-400/40 text-cyan-200 font-semibold">React</span>
+                      <span class="px-3 py-1.5 rounded-xl bg-cyan-950/60 border border-cyan-400/40 text-cyan-200 font-semibold">TypeScript</span>
+                      <span class="px-3 py-1.5 rounded-xl bg-emerald-950/60 border border-emerald-400/40 text-emerald-200 font-semibold">Node.js</span>
+                      <span class="px-3 py-1.5 rounded-xl bg-zinc-900 border border-zinc-700 text-zinc-200">SQLite</span>
+                      <span class="px-3 py-1.5 rounded-xl bg-zinc-900 border border-zinc-700 text-zinc-200">MongoDB</span>
+                      <span class="px-3 py-1.5 rounded-xl bg-emerald-950/60 border border-emerald-400/40 text-emerald-200 font-semibold">Supabase</span>
+                    </div>
+
+                    <p class="text-[11px] font-mono text-zinc-400 leading-relaxed pt-2">
+                      End-to-end type safety, real-time WebSocket channels, edge functions, offline-first local sync, and REST/GraphQL API design.
+                    </p>
+                  </div>
+
+                  <!-- Pillar 3: DevOps & Fintech Tools -->
+                  <div class="rounded-2xl bg-zinc-950/85 border border-amber-500/30 p-5 space-y-4">
+                    <div class="flex items-center gap-2.5">
+                      <div class="w-9 h-9 rounded-xl bg-amber-500/15 border border-amber-400/40 flex items-center justify-center text-amber-300 font-mono font-bold">
+                        03
+                      </div>
+                      <div>
+                        <h3 class="font-bold text-white text-lg">DevOps &amp; Tools</h3>
+                        <p class="text-[11px] font-mono text-amber-400/80">INFRASTRUCTURE &amp; PAYMENTS</p>
+                      </div>
+                    </div>
+
+                    <div class="space-y-2.5 font-mono text-xs">
+                      <div class="p-2.5 rounded-xl bg-zinc-900/90 border border-zinc-800 flex items-center justify-between">
+                        <span class="text-zinc-200 font-semibold">Safaricom Daraja API</span>
+                        <span class="text-[10px] px-2 py-0.5 rounded bg-emerald-500/20 text-emerald-300">STK / C2B</span>
+                      </div>
+                      <div class="p-2.5 rounded-xl bg-zinc-900/90 border border-zinc-800 flex items-center justify-between">
+                        <span class="text-zinc-200 font-semibold">Termux Linux Env</span>
+                        <span class="text-[10px] px-2 py-0.5 rounded bg-amber-500/20 text-amber-300">ON-DEVICE</span>
+                      </div>
+                      <div class="p-2.5 rounded-xl bg-zinc-900/90 border border-zinc-800 flex items-center justify-between">
+                        <span class="text-zinc-200 font-semibold">GitHub Actions</span>
+                        <span class="text-[10px] px-2 py-0.5 rounded bg-cyan-500/20 text-cyan-300">CI/CD</span>
+                      </div>
+                      <div class="p-2.5 rounded-xl bg-zinc-900/90 border border-zinc-800 flex items-center justify-between">
+                        <span class="text-zinc-200 font-semibold">Docker</span>
+                        <span class="text-[10px] px-2 py-0.5 rounded bg-zinc-700/60 text-zinc-300">CONTAINERS</span>
+                      </div>
+                    </div>
+                  </div>
+
+                </div>
+              </section>
+
+              <!-- ================================================= -->
+              <!-- CHANNEL 04: CONTACT / COMMS UPLINK                -->
+              <!-- ================================================= -->
+              <section id="channel-4" class="channel-view hidden space-y-6">
+                <div class="flex flex-wrap items-end justify-between gap-2 border-b border-emerald-500/20 pb-3">
+                  <div>
+                    <span class="font-mono text-xs text-amber-400 uppercase tracking-widest">CH 04 // DIRECT TRANSMISSION</span>
+                    <h2 class="text-2xl sm:text-3xl font-extrabold text-white phosphor-text">Initialize Collaboration</h2>
+                  </div>
+                  <span class="font-mono text-xs text-emerald-400">RESPONSE LATENCY: &lt; 2 HRS</span>
+                </div>
+
+                <div class="grid grid-cols-1 lg:grid-cols-12 gap-5">
+                  <!-- Left: Direct Uplink Channels -->
+                  <div class="lg:col-span-5 space-y-3 font-mono">
+                    <div class="p-4 rounded-2xl bg-zinc-900/95 border border-emerald-400/35 space-y-2">
+                      <div class="text-xs text-emerald-300 font-bold">// DEVELOPER PROFILE</div>
+                      <div class="text-base font-bold text-white">Julius Othiambo • Kenyan 🇰🇪</div>
+                      <div class="text-xs text-zinc-200">Available for Android builds, full-stack web apps, and custom software solutions.</div>
+                    </div>
+
+                    <a href="tel:+254758543572" class="flex items-center justify-between p-4 rounded-2xl bg-zinc-900/95 hover:bg-emerald-950/50 border border-zinc-700 hover:border-emerald-300 transition">
+                      <div>
+                        <div class="text-xs text-zinc-300">MOBILE / WHATSAPP</div>
+                        <div class="text-base font-bold text-emerald-300">0758543572</div>
+                      </div>
+                      <span class="text-emerald-300 font-bold">CALL &nearr;</span>
+                    </a>
+
+                    <a href="https://github.com/juanix1" target="_blank" rel="noopener noreferrer" class="flex items-center justify-between p-4 rounded-2xl bg-zinc-900/95 hover:bg-emerald-950/50 border border-zinc-700 hover:border-emerald-300 transition">
+                      <div>
+                        <div class="text-xs text-zinc-300">GITHUB REPOSITORIES</div>
+                        <div class="text-sm font-bold text-white">github.com/juanix1</div>
+                      </div>
+                      <span class="text-emerald-300">&nearr;</span>
+                    </a>
+
+                    <a href="https://www.tiktok.com/@julias254" target="_blank" rel="noopener noreferrer" class="flex items-center justify-between p-4 rounded-2xl bg-zinc-900/95 hover:bg-cyan-950/50 border border-zinc-700 hover:border-cyan-300 transition">
+                      <div>
+                        <div class="text-xs text-zinc-300">TIKTOK SHOWCASE</div>
+                        <div class="text-sm font-bold text-white">tiktok.com/@julias254</div>
+                      </div>
+                      <span class="text-cyan-300">&nearr;</span>
+                    </a>
+
+                    <button onclick="copyHandle('0758543572')" class="w-full flex items-center justify-between p-4 rounded-2xl bg-zinc-900/95 hover:bg-amber-950/40 border border-zinc-700 hover:border-amber-300 transition text-left cursor-pointer">
+                      <div>
+                        <div class="text-xs text-zinc-300">COPY PHONE NUMBER</div>
+                        <div class="text-sm font-bold text-amber-300">0758543572</div>
+                      </div>
+                      <span id="copyFeedback" class="text-xs px-2.5 py-1 rounded bg-zinc-800 text-zinc-100 font-bold">COPY</span>
+                    </button>
+                  </div>
+
+                  <!-- Right: Terminal Packet Transmitter Form -->
+                  <form id="contactForm" onsubmit="handleTransmission(event)" class="lg:col-span-7 rounded-2xl bg-zinc-950/90 border border-emerald-500/30 p-5 space-y-4 font-mono">
+                    <div class="text-xs text-emerald-400 font-bold">&gt; COMPOSE_PACKET.SH</div>
+                    
+                    <div class="grid grid-cols-1 sm:grid-cols-2 gap-3">
+                      <div>
+                        <label class="block text-[11px] text-zinc-400 mb-1">SENDER_NAME</label>
+                        <input type="text" required placeholder="e.g. Wanjiku / Alex" class="w-full px-3.5 py-2.5 rounded-xl bg-zinc-900 border border-zinc-700 focus:border-emerald-400 focus:outline-none text-sm text-white" />
+                      </div>
+                      <div>
+                        <label class="block text-[11px] text-zinc-400 mb-1">RETURN_ADDRESS</label>
+                        <input type="email" required placeholder="you@domain.com" class="w-full px-3.5 py-2.5 rounded-xl bg-zinc-900 border border-zinc-700 focus:border-emerald-400 focus:outline-none text-sm text-white" />
+                      </div>
+                    </div>
+
+                    <div>
+                      <label class="block text-[11px] text-zinc-400 mb-1">MISSION_SCOPE</label>
+                      <select class="w-full px-3.5 py-2.5 rounded-xl bg-zinc-900 border border-zinc-700 focus:border-emerald-400 focus:outline-none text-sm text-emerald-300">
+                        <option>Android App / Jetpack Compose Build</option>
+                        <option>Full-Stack Web Platform (React + Node/Supabase)</option>
+                        <option>Safaricom Daraja M-Pesa Integration</option>
+                        <option>Custom Woodwork / Realwood Furnishers Inquiry</option>
+                      </select>
+                    </div>
+
+                    <div>
+                      <label class="block text-[11px] text-zinc-400 mb-1">PAYLOAD_MESSAGE</label>
+                      <textarea rows="3" required placeholder="Describe your architecture goals, timeline, or idea..." class="w-full px-3.5 py-2.5 rounded-xl bg-zinc-900 border border-zinc-700 focus:border-emerald-400 focus:outline-none text-sm text-white"></textarea>
+                    </div>
+
+                    <div class="flex flex-wrap items-center justify-between gap-3 pt-1">
+                      <span id="formStatusMsg" class="text-xs text-emerald-400"></span>
+                      <button type="submit" class="px-5 py-2.5 rounded-xl bg-emerald-500 hover:bg-emerald-400 text-zinc-950 font-bold text-xs tracking-wider transition shadow-lg shadow-emerald-500/20 cursor-pointer">
+                        TRANSMIT SIGNAL &gt;&gt;
+                      </button>
+                    </div>
+                  </form>
+                </div>
+              </section>
+
+              <!-- Bottom Padding so Scroll-Reactive Monkey Reaches Full Vine Bottom -->
+              <div class="h-10"></div>
+            </div>
+
+            <!-- ================================================= -->
+            <!-- SCROLL-REACTIVE VINE-CLIMBING MONKEY MASCOT       -->
+            <!-- ================================================= -->
+            <aside aria-hidden="true" class="pointer-events-none absolute top-0 right-1 sm:right-2.5 bottom-0 w-10 sm:w-12 z-20 flex flex-col items-center">
+              <!-- Hanging Jungle Vine SVG -->
+              <svg class="w-full h-full" viewBox="0 0 48 600" preserveAspectRatio="none">
+                <!-- Main Twisted Vine -->
+                <path d="M24 0 C18 80, 30 160, 24 240 C18 320, 30 400, 24 480 C18 540, 28 580, 24 600"
+                      stroke="#15803d" stroke-width="3.5" fill="none" stroke-linecap="round"/>
+                <path d="M24 0 C29 90, 19 170, 24 250 C29 330, 19 410, 24 490 C28 550, 21 585, 24 600"
+                      stroke="#22c55e" stroke-width="1.5" fill="none" opacity="0.65"/>
+                <!-- Decorative Leaves Along Vine -->
+                <path d="M24 65 Q10 58 8 68 Q16 74 24 65 Z" fill="#16a34a"/>
+                <path d="M24 145 Q38 138 40 148 Q32 154 24 145 Z" fill="#22c55e"/>
+                <path d="M24 240 Q10 232 8 242 Q16 248 24 240 Z" fill="#15803d"/>
+                <path d="M24 340 Q38 332 40 342 Q32 348 24 340 Z" fill="#16a34a"/>
+                <path d="M24 445 Q10 438 8 448 Q16 454 24 445 Z" fill="#22c55e"/>
+                <path d="M24 535 Q38 528 40 538 Q32 544 24 535 Z" fill="#15803d"/>
+              </svg>
+
+              <!-- Monkey Character Positioned Dynamically via JS Scroll Percentage -->
+              <div id="vineMonkey" class="absolute right-0 w-10 sm:w-11 transition-transform duration-75 ease-out" style="top: 4%;">
+                <svg viewBox="0 0 48 54" class="w-full h-auto drop-shadow-[0_4px_6px_rgba(0,0,0,0.85)]">
+                  <!-- Curled Prehensile Tail -->
+                  <path class="monkey-tail" d="M24 38 C36 42, 42 32, 36 27 C32 24, 30 29, 34 31" stroke="#78350f" stroke-width="3" fill="none" stroke-linecap="round"/>
+                  <!-- Climbing Arms Grabbing Vine -->
+                  <path id="monkeyLeftArm" d="M18 24 Q10 16 23 10" stroke="#78350f" stroke-width="4" fill="none" stroke-linecap="round"/>
+                  <path id="monkeyRightArm" d="M30 26 Q38 20 25 16" stroke="#92400e" stroke-width="4" fill="none" stroke-linecap="round"/>
+                  <!-- Legs -->
+                  <path d="M19 36 Q13 43 22 46" stroke="#78350f" stroke-width="4" fill="none" stroke-linecap="round"/>
+                  <path d="M29 36 Q35 43 26 46" stroke="#92400e" stroke-width="4" fill="none" stroke-linecap="round"/>
+                  <!-- Body -->
+                  <ellipse cx="24" cy="30" rx="7.5" ry="9" fill="#92400e"/>
+                  <ellipse cx="24" cy="31" rx="4.5" ry="6" fill="#fde68a"/>
+                  <!-- Ears -->
+                  <circle cx="14" cy="17" r="3.5" fill="#92400e"/>
+                  <circle cx="14" cy="17" r="1.8" fill="#fcd34d"/>
+                  <circle cx="34" cy="17" r="3.5" fill="#92400e"/>
+                  <circle cx="34" cy="17" r="1.8" fill="#fcd34d"/>
+                  <!-- Head -->
+                  <circle cx="24" cy="17" r="8" fill="#78350f"/>
+                  <!-- Face Mask -->
+                  <ellipse cx="24" cy="18.5" rx="6" ry="5" fill="#fde68a"/>
+                  <!-- Retro Cyber Visor / Glasses -->
+                  <rect x="18" y="15" width="5" height="3.2" rx="1" fill="#22c55e"/>
+                  <rect x="25" y="15" width="5" height="3.2" rx="1" fill="#22c55e"/>
+                  <line x1="23" y1="16.5" x2="25" y2="16.5" stroke="#18181b" stroke-width="1.2"/>
+                  <!-- Smile -->
+                  <path d="M21.5 21 Q24 23 26.5 21" stroke="#451a03" stroke-width="1.2" fill="none" stroke-linecap="round"/>
+                </svg>
+              </div>
+            </aside>
+
+          </div>
+
+          <!-- Bottom CRT Telemetry Footer Bar -->
+          <footer class="z-20 px-4 sm:px-6 py-2 bg-zinc-950/85 border-t border-emerald-500/20 flex flex-wrap items-center justify-between gap-2 font-mono text-[11px] text-zinc-400">
+            <div class="flex items-center gap-2">
+              <span class="text-emerald-400">●</span>
+              <span>SYS: <strong class="text-zinc-200">JULIUS_OS v2.6</strong></span>
+            </div>
+            <div class="hidden sm:block text-zinc-500">
+              SCROLL VINE TO GUIDE MASCOT • SWITCH CHANNELS ON BEZEL
+            </div>
+            <div class="text-emerald-400/90">
+              SCROLL: <span id="scrollPercentReadout">0%</span>
+            </div>
+          </footer>
+
+          <!-- Interactive Project Inspection Modal (Inside TV Screen) -->
+          <div id="projectModal" class="hidden absolute inset-0 z-40 bg-zinc-950/90 backdrop-blur-md p-4 sm:p-8 flex items-center justify-center">
+            <div class="w-full max-w-lg rounded-2xl bg-zinc-900 border border-emerald-400/50 p-5 sm:p-6 shadow-2xl space-y-4 font-mono relative">
+              <div class="flex items-start justify-between gap-3">
+                <div>
+                  <span id="modalTag" class="text-[11px] px-2 py-0.5 rounded bg-emerald-500/20 text-emerald-300 font-bold">MODULE</span>
+                  <h3 id="modalTitle" class="text-xl sm:text-2xl font-extrabold text-white mt-1.5 font-sans">Project Title</h3>
+                </div>
+                <button onclick="closeProjectModal()" class="px-2.5 py-1 rounded-lg bg-zinc-800 hover:bg-red-500/20 text-zinc-300 hover:text-red-300 border border-zinc-700 text-xs cursor-pointer">
+                  [ESC / X]
+                </button>
+              </div>
+
+              <p id="modalDesc" class="text-xs sm:text-sm text-zinc-300 font-sans leading-relaxed"></p>
+
+              <div class="p-3 rounded-xl bg-black/60 border border-emerald-500/20 space-y-1.5 text-xs">
+                <div class="text-amber-400 font-bold">// ARCHITECTURE HIGHLIGHTS</div>
+                <ul id="modalHighlights" class="list-disc list-inside text-zinc-300 space-y-1"></ul>
+              </div>
+
+              <div id="modalStack" class="flex flex-wrap gap-1.5 text-[11px]"></div>
+
+              <div class="pt-2 flex items-center justify-between gap-3 border-t border-zinc-800">
+                <a id="modalLink" href="https://github.com/juanix1" target="_blank" rel="noopener noreferrer" class="px-4 py-2 rounded-xl bg-emerald-500 hover:bg-emerald-400 text-zinc-950 font-bold text-xs transition">
+                  OPEN SOURCE / PREVIEW &nearr;
+                </a>
+                <button onclick="closeProjectModal()" class="px-3.5 py-2 rounded-xl bg-zinc-800 hover:bg-zinc-700 text-zinc-200 text-xs cursor-pointer">
+                  CLOSE TERMINAL
+                </button>
+              </div>
+            </div>
+          </div>
+
+          <!-- GitHub Pages Live Link & Deployment Modal -->
+          <div id="deployModal" class="hidden absolute inset-0 z-40 bg-zinc-950/92 backdrop-blur-md p-4 sm:p-6 flex items-center justify-center overflow-y-auto">
+            <div class="w-full max-w-xl rounded-2xl bg-zinc-900 border border-emerald-400/60 p-5 sm:p-6 shadow-2xl space-y-4 font-mono relative my-auto">
+              <div class="flex items-start justify-between gap-3 border-b border-zinc-800 pb-3">
+                <div>
+                  <span class="text-[11px] px-2.5 py-0.5 rounded bg-emerald-500/20 text-emerald-300 font-bold">GITHUB PAGES UPLINK</span>
+                  <h3 class="text-xl sm:text-2xl font-extrabold text-white mt-1.5 font-sans">Publish Your Live Portfolio Link</h3>
+                </div>
+                <button onclick="closeDeployModal()" class="px-2.5 py-1 rounded-lg bg-zinc-800 hover:bg-red-500/20 text-zinc-300 hover:text-red-300 border border-zinc-700 text-xs cursor-pointer">
+                  [ESC / X]
+                </button>
+              </div>
+
+              <!-- Live GitHub Pages URL Preview Box -->
+              <div class="p-3.5 rounded-xl bg-black/75 border border-emerald-500/40 space-y-2">
+                <div class="flex items-center justify-between text-[11px] text-emerald-300 font-bold">
+                  <span>YOUR OFFICIAL LIVE PORTFOLIO LINK:</span>
+                  <span class="text-amber-300">HTTPS // SSL READY</span>
+                </div>
+                <div class="flex flex-wrap items-center justify-between gap-2 bg-zinc-950 px-3 py-2 rounded-lg border border-zinc-800">
+                  <a href="https://juanix1.github.io" target="_blank" rel="noopener noreferrer" class="text-sm sm:text-base font-bold text-emerald-300 hover:underline break-all">
+                    https://juanix1.github.io
+                  </a>
+                  <button onclick="copyLiveUrl('https://juanix1.github.io')" id="copyLiveUrlBtn" class="px-3 py-1 rounded-lg bg-emerald-500 hover:bg-emerald-400 text-zinc-950 font-extrabold text-xs transition cursor-pointer">
+                    COPY LINK
+                  </button>
+                </div>
+              </div>
+
+              <!-- 3-Step Instant GitHub Pages Deployment Guide -->
+              <div class="space-y-2.5 text-xs text-zinc-200">
+                <div class="text-amber-300 font-bold">// 60-SECOND DEPLOYMENT STEPS:</div>
+                <ol class="space-y-2 list-decimal list-inside leading-relaxed">
+                  <li>
+                    Create a public GitHub repository named <span class="px-1.5 py-0.5 rounded bg-zinc-800 text-emerald-300 font-bold">juanix1.github.io</span> on <a href="https://github.com/new" target="_blank" rel="noopener noreferrer" class="text-cyan-300 underline">github.com/new</a>.
+                  </li>
+                  <li>
+                    Download your ready-to-host <span class="text-emerald-300 font-bold">index.html</span> file below and upload it to that repository (or push via Git).
+                  </li>
+                  <li>
+                    Open <span class="text-amber-300">Settings &rarr; Pages</span>, select <span class="text-emerald-300">Deploy from branch (main)</span>, and your site goes live at <span class="text-emerald-300 font-bold">https://juanix1.github.io</span>!
+                  </li>
+                </ol>
+              </div>
+
+              <!-- Action Buttons: Download index.html + Copy Full Source -->
+              <div class="pt-3 border-t border-zinc-800 flex flex-wrap items-center justify-between gap-2.5">
+                <button onclick="downloadPortfolioHtml()" class="flex-1 sm:flex-none px-4 py-2.5 rounded-xl bg-emerald-500 hover:bg-emerald-400 text-zinc-950 font-extrabold text-xs tracking-wide transition shadow-lg shadow-emerald-500/20 cursor-pointer">
+                  ⬇ DOWNLOAD index.html
+                </button>
+                <button onclick="copyFullSourceCode()" id="copySourceBtn" class="flex-1 sm:flex-none px-4 py-2.5 rounded-xl bg-zinc-800 hover:bg-zinc-700 border border-emerald-400/40 text-emerald-300 font-bold text-xs transition cursor-pointer">
+                  📋 COPY FULL HTML CODE
+                </button>
+                <a href="https://github.com/new" target="_blank" rel="noopener noreferrer" class="w-full sm:w-auto text-center px-4 py-2.5 rounded-xl bg-amber-500/20 hover:bg-amber-500/30 border border-amber-400/50 text-amber-200 font-bold text-xs transition">
+                  OPEN GITHUB &nearr;
+                </a>
+              </div>
+            </div>
+          </div>
+
+        </div>
+
+        <!-- CRT Scanlines & Curved Glass Glare Overlays -->
+        <div class="crt-scanlines absolute inset-0 z-30"></div>
+        <div class="crt-reflection absolute inset-0 z-30 rounded-[24px]"></div>
+      </div>
+
+      <!-- ===================================================== -->
+      <!-- RIGHT SIDE: TACTILE RETRO TV CONTROL DECK & DIALS     -->
+      <!-- ===================================================== -->
+      <aside class="w-full lg:w-64 xl:w-72 rounded-2xl bg-zinc-900/95 border border-zinc-700/70 p-4 flex flex-col justify-between gap-4 shadow-inner">
+        
+        <!-- Top Brand Plate + Power LED -->
+        <div class="flex items-center justify-between border-b border-zinc-800 pb-3">
+          <div>
+            <div class="font-retro text-2xl tracking-widest text-zinc-200 leading-none">TRINITRON</div>
+            <div class="font-mono text-[10px] text-amber-400 tracking-wider">NAIROBI EDITION • 254</div>
+          </div>
+          <div class="flex items-center gap-2">
+            <span class="font-mono text-[10px] text-zinc-400">PWR</span>
+            <span id="powerLed" class="w-3 h-3 rounded-full bg-emerald-400 shadow-[0_0_10px_#4ade80] anim-led"></span>
+          </div>
+        </div>
+
+        <!-- Rotary Dials Row (Channel Tuner + Brightness/Gain) -->
+        <div class="grid grid-cols-2 gap-3 py-1">
+          <!-- Dial 1: Physical Channel Selector Knob -->
+          <div class="flex flex-col items-center bg-zinc-950/80 rounded-xl p-3 border border-zinc-800">
+            <span class="font-mono text-[10px] text-zinc-400 mb-2 tracking-wider">VHF TUNER</span>
+            <button id="channelDial" onclick="cycleChannel()" title="Click to rotate channel dial"
+                    class="rotary-dial w-16 h-16 rounded-full border-2 border-zinc-600 flex items-center justify-center relative cursor-pointer">
+              <!-- Dial Indicator Notch -->
+              <span class="w-1.5 h-5 bg-amber-400 rounded-full -translate-y-4 shadow-[0_0_6px_#fbbf24]"></span>
+              <span class="absolute w-7 h-7 rounded-full bg-zinc-900 border border-zinc-700 flex items-center justify-center font-mono text-[11px] font-bold text-emerald-400" id="dialNumber">
+                01
+              </span>
+            </button>
+            <span class="font-mono text-[9px] text-zinc-500 mt-2">CLICK TO TUNE</span>
+          </div>
+
+          <!-- Dial 2: Phosphor Brightness / Contrast Knob -->
+          <div class="flex flex-col items-center bg-zinc-950/80 rounded-xl p-3 border border-zinc-800">
+            <span class="font-mono text-[10px] text-zinc-400 mb-2 tracking-wider">PHOSPHOR</span>
+            <button id="brightnessDial" onclick="cycleBrightness()" title="Adjust CRT phosphor brightness"
+                    class="rotary-dial w-16 h-16 rounded-full border-2 border-zinc-600 flex items-center justify-center relative cursor-pointer">
+              <span class="w-1.5 h-5 bg-emerald-400 rounded-full -translate-y-4 shadow-[0_0_6px_#4ade80]"></span>
+              <span class="absolute w-7 h-7 rounded-full bg-zinc-900 border border-zinc-700 flex items-center justify-center font-mono text-[10px] font-bold text-zinc-300" id="brightnessLabel">
+                100%
+              </span>
+            </button>
+            <span class="font-mono text-[9px] text-zinc-500 mt-2">GAIN LEVEL</span>
+          </div>
+        </div>
+
+        <!-- Tactile Channel Push-Buttons on Bezel -->
+        <div class="space-y-2 bg-zinc-950/70 p-3 rounded-xl border border-zinc-800">
+          <div class="flex items-center justify-between font-mono text-[10px] text-zinc-400 mb-1">
+            <span>CHANNEL PRESETS</span>
+            <span class="text-emerald-400">DIRECT</span>
+          </div>
+          
+          <button onclick="switchChannel(1)" data-bezel-ch="1" class="bezel-btn active-ch w-full flex items-center justify-between px-3 py-2 rounded-lg bg-zinc-800 hover:bg-zinc-750 border border-emerald-500/50 text-left font-mono text-xs cursor-pointer">
+            <span class="font-bold text-emerald-300">CH 01: HOME</span>
+            <span class="w-2 h-2 rounded-full bg-emerald-400 ch-dot"></span>
+          </button>
+
+          <button onclick="switchChannel(2)" data-bezel-ch="2" class="bezel-btn w-full flex items-center justify-between px-3 py-2 rounded-lg bg-zinc-900 hover:bg-zinc-800 border border-zinc-700 text-left font-mono text-xs cursor-pointer">
+            <span class="font-bold text-zinc-300">CH 02: PROJECTS</span>
+            <span class="w-2 h-2 rounded-full bg-zinc-700 ch-dot"></span>
+          </button>
+
+          <button onclick="switchChannel(3)" data-bezel-ch="3" class="bezel-btn w-full flex items-center justify-between px-3 py-2 rounded-lg bg-zinc-900 hover:bg-zinc-800 border border-zinc-700 text-left font-mono text-xs cursor-pointer">
+            <span class="font-bold text-zinc-300">CH 03: SKILLS &amp; STACK</span>
+            <span class="w-2 h-2 rounded-full bg-zinc-700 ch-dot"></span>
+          </button>
+
+          <button onclick="switchChannel(4)" data-bezel-ch="4" class="bezel-btn w-full flex items-center justify-between px-3 py-2 rounded-lg bg-zinc-900 hover:bg-zinc-800 border border-zinc-700 text-left font-mono text-xs cursor-pointer">
+            <span class="font-bold text-zinc-300">CH 04: CONTACT</span>
+            <span class="w-2 h-2 rounded-full bg-zinc-700 ch-dot"></span>
+          </button>
+        </div>
+
+        <!-- Hardware Speaker Grille + Physical Power Switch -->
+        <div class="flex items-stretch gap-3 pt-1">
+          <div class="speaker-grille flex-1 h-16 rounded-xl bg-zinc-950 border border-zinc-800/90"></div>
+          <button id="powerBtn" onclick="toggleTvPower()" title="Power TV On/Off"
+                  class="bezel-btn px-3.5 rounded-xl bg-red-950/80 hover:bg-red-900/80 border border-red-500/40 flex flex-col items-center justify-center gap-1 cursor-pointer">
+            <svg class="w-5 h-5 text-red-400" fill="none" stroke="currentColor" stroke-width="2.2" viewBox="0 0 24 24">
+              <path stroke-linecap="round" stroke-linejoin="round" d="M12 3v9m6.36-6.36a9 9 0 1 1-12.72 0"/>
+            </svg>
+            <span class="font-mono text-[9px] font-bold text-red-300">POWER</span>
+          </button>
+        </div>
+
+      </aside>
+    </div>
+
+    <!-- Bottom Television Stand Feet -->
+    <div class="flex justify-between px-12 sm:px-24 -mb-6 mt-2 pointer-events-none">
+      <div class="w-16 sm:w-24 h-3 rounded-b-xl bg-zinc-950 border-x border-b border-zinc-800 shadow-xl"></div>
+      <div class="w-16 sm:w-24 h-3 rounded-b-xl bg-zinc-950 border-x border-b border-zinc-800 shadow-xl"></div>
+    </div>
+  </main>
+  </div>
+
+  <script>
+    // =========================================================
+    // KINETIC BALL 4-CORNER RICOCHET & BOOM INTRO ENGINE
+    // =========================================================
+    let introAnimFrame = null;
+    let introPhase = 'running'; // 'running' | 'settled' | 'booming' | 'done'
+    let introCanvas, introCtx;
+    let ball = null;
+    let trailParticles = [];
+    let sparkParticles = [];
+    let shockwaves = [];
+    let lastTimestamp = 0;
+
+    function playBounceTone(cornerIndex) {
+      // Auto-synthesize crisp sci-fi ricochet bounce if AudioContext is unlocked
+      try {
+        if (!audioCtx) {
+          const AudioContextClass = window.AudioContext || window.webkitAudioContext;
+          audioCtx = new AudioContextClass();
+        }
+        if (audioCtx.state === 'suspended') return;
+        const freqs = [330, 415, 523, 659, 440];
+        const baseFreq = freqs[cornerIndex % freqs.length];
+        const osc = audioCtx.createOscillator();
+        const gain = audioCtx.createGain();
+        osc.type = 'sine';
+        osc.frequency.setValueAtTime(baseFreq, audioCtx.currentTime);
+        osc.frequency.exponentialRampToValueAtTime(baseFreq * 1.45, audioCtx.currentTime + 0.09);
+
+        gain.gain.setValueAtTime(0.14, audioCtx.currentTime);
+        gain.gain.exponentialRampToValueAtTime(0.001, audioCtx.currentTime + 0.11);
+
+        osc.connect(gain);
+        gain.connect(audioCtx.destination);
+        osc.start();
+        osc.stop(audioCtx.currentTime + 0.11);
+      } catch (e) {}
+    }
+
+    function playBoomExplosionSound() {
+      try {
+        initAudio();
+        const now = audioCtx.currentTime;
+
+        // Sub-bass punch drop
+        const subOsc = audioCtx.createOscillator();
+        const subGain = audioCtx.createGain();
+        subOsc.type = 'sine';
+        subOsc.frequency.setValueAtTime(150, now);
+        subOsc.frequency.exponentialRampToValueAtTime(28, now + 0.55);
+        subGain.gain.setValueAtTime(0.45, now);
+        subGain.gain.exponentialRampToValueAtTime(0.001, now + 0.58);
+        subOsc.connect(subGain);
+        subGain.connect(audioCtx.destination);
+        subOsc.start(now);
+        subOsc.stop(now + 0.58);
+
+        // White-noise shockwave burst
+        const bufferSize = Math.floor(audioCtx.sampleRate * 0.45);
+        const buffer = audioCtx.createBuffer(1, bufferSize, audioCtx.sampleRate);
+        const data = buffer.getChannelData(0);
+        for (let i = 0; i < bufferSize; i++) {
+          data[i] = (Math.random() * 2 - 1) * Math.exp(-i / (bufferSize * 0.35));
+        }
+        const noise = audioCtx.createBufferSource();
+        noise.buffer = buffer;
+
+        const filter = audioCtx.createBiquadFilter();
+        filter.type = 'lowpass';
+        filter.frequency.setValueAtTime(2200, now);
+        filter.frequency.exponentialRampToValueAtTime(180, now + 0.45);
+
+        const noiseGain = audioCtx.createGain();
+        noiseGain.gain.setValueAtTime(0.35, now);
+        noiseGain.gain.exponentialRampToValueAtTime(0.001, now + 0.45);
+
+        noise.connect(filter);
+        filter.connect(noiseGain);
+        noiseGain.connect(audioCtx.destination);
+        noise.start(now);
+      } catch (e) {}
+    }
+
+    function flashCornerBracket(id) {
+      const el = document.getElementById(id);
+      if (!el) return;
+      el.classList.add('border-emerald-300', 'scale-125', 'shadow-[0_0_20px_#4ade80]');
+      el.classList.remove('border-emerald-500/35');
+      setTimeout(() => {
+        el.classList.remove('border-emerald-300', 'scale-125', 'shadow-[0_0_20px_#4ade80]');
+        el.classList.add('border-emerald-500/35');
+      }, 280);
+    }
+
+    function spawnCornerImpact(x, y, color = '#4ade80', count = 18) {
+      shockwaves.push({ x, y, radius: 10, maxRadius: 130, alpha: 0.95, color });
+      for (let i = 0; i < count; i++) {
+        const angle = (Math.PI * 2 * i) / count + (Math.random() - 0.5) * 0.4;
+        const speed = 160 + Math.random() * 340;
+        sparkParticles.push({
+          x,
+          y,
+          vx: Math.cos(angle) * speed,
+          vy: Math.sin(angle) * speed,
+          life: 1,
+          decay: 1.8 + Math.random() * 1.2,
+          size: 2 + Math.random() * 2.5,
+          color
+        });
+      }
+    }
+
+    function startBallIntroSequence() {
+      introCanvas = document.getElementById('introCanvas');
+      if (!introCanvas) return;
+      introCtx = introCanvas.getContext('2d');
+
+      const overlay = document.getElementById('introOverlay');
+      const promptWrapper = document.getElementById('ignitePromptWrapper');
+      const statusText = document.getElementById('introStatusText');
+      const flashLayer = document.getElementById('boomFlashLayer');
+
+      overlay.classList.remove('hidden', 'opacity-0', 'pointer-events-none');
+      promptWrapper.classList.add('hidden');
+      flashLayer.style.opacity = '0';
+      statusText.textContent = 'KINETIC_BOOT // RICOCHET 4 CORNERS...';
+
+      const w = (introCanvas.width = window.innerWidth);
+      const h = (introCanvas.height = window.innerHeight);
+      const pad = Math.max(36, Math.min(w, h) * 0.06);
+
+      // Choreographed 4-corner waypoints + center settle target
+      const waypoints = [
+        { x: pad, y: pad, cornerId: 'corner-tl', label: 'CORNER 01/04 // TOP-LEFT', color: '#4ade80' },
+        { x: w - pad, y: pad, cornerId: 'corner-tr', label: 'CORNER 02/04 // TOP-RIGHT', color: '#38bdf8' },
+        { x: w - pad, y: h - pad, cornerId: 'corner-br', label: 'CORNER 03/04 // BOTTOM-RIGHT', color: '#fbbf24' },
+        { x: pad, y: h - pad, cornerId: 'corner-bl', label: 'CORNER 04/04 // BOTTOM-LEFT', color: '#34d399' },
+        { x: w * 0.5, y: h * 0.5, cornerId: null, label: 'TARGET LOCKED // READY TO IGNITE', color: '#4ade80' }
+      ];
+
+      // Launch ball from bottom-center toss
+      ball = {
+        x: w * 0.5,
+        y: h + 30,
+        startX: w * 0.5,
+        startY: h + 30,
+        radius: 24,
+        squashX: 1,
+        squashY: 1,
+        rotAngle: 0,
+        legIndex: 0,
+        legProgress: 0,
+        legDurations: [0.34, 0.32, 0.32, 0.32, 0.48], // Fast crisp corner-to-corner bounces
+        waypoints,
+        settleTime: 0,
+        hoverScale: 1
+      };
+
+      trailParticles = [];
+      sparkParticles = [];
+      shockwaves = [];
+      introPhase = 'running';
+      lastTimestamp = performance.now();
+
+      if (introAnimFrame) cancelAnimationFrame(introAnimFrame);
+      introAnimFrame = requestAnimationFrame(stepIntroAnimation);
+    }
+
+    function stepIntroAnimation(now) {
+      const dt = Math.min(0.05, (now - lastTimestamp) / 1000);
+      lastTimestamp = now;
+
+      const w = (introCanvas.width = window.innerWidth);
+      const h = (introCanvas.height = window.innerHeight);
+      introCtx.clearRect(0, 0, w, h);
+
+      // Update & draw shockwaves
+      for (let i = shockwaves.length - 1; i >= 0; i--) {
+        const sw = shockwaves[i];
+        sw.radius += (sw.maxRadius - sw.radius) * Math.min(1, dt * 8);
+        sw.alpha -= dt * 2.1;
+        if (sw.alpha <= 0) {
+          shockwaves.splice(i, 1);
+          continue;
+        }
+        introCtx.save();
+        introCtx.beginPath();
+        introCtx.arc(sw.x, sw.y, sw.radius, 0, Math.PI * 2);
+        introCtx.strokeStyle = sw.color;
+        introCtx.globalAlpha = Math.max(0, sw.alpha);
+        introCtx.lineWidth = 3;
+        introCtx.stroke();
+        introCtx.restore();
+      }
+
+      // Update & draw sparks
+      for (let i = sparkParticles.length - 1; i >= 0; i--) {
+        const p = sparkParticles[i];
+        p.x += p.vx * dt;
+        p.y += p.vy * dt;
+        p.vx *= 0.94;
+        p.vy *= 0.94;
+        p.life -= p.decay * dt;
+        if (p.life <= 0) {
+          sparkParticles.splice(i, 1);
+          continue;
+        }
+        introCtx.save();
+        introCtx.globalAlpha = Math.max(0, p.life);
+        introCtx.fillStyle = p.color;
+        introCtx.shadowBlur = 10;
+        introCtx.shadowColor = p.color;
+        introCtx.beginPath();
+        introCtx.arc(p.x, p.y, p.size, 0, Math.PI * 2);
+        introCtx.fill();
+        introCtx.restore();
+      }
+
+      // Update Ball Physics
+      if (introPhase === 'running' && ball) {
+        const dur = ball.legDurations[ball.legIndex];
+        ball.legProgress += dt / dur;
+
+        const target = ball.waypoints[ball.legIndex];
+        const prevX = ball.x;
+        const prevY = ball.y;
+
+        const t = Math.min(1, ball.legProgress);
+        // Smooth parabolic arc offset so the toss & final settle feel physical
+        const arcHeight = ball.legIndex === 0 ? -90 : (ball.legIndex === 4 ? -110 : -35);
+        const arcOffset = Math.sin(t * Math.PI) * arcHeight;
+
+        ball.x = ball.startX + (target.x - ball.startX) * t;
+        ball.y = ball.startY + (target.y - ball.startY) * t + arcOffset;
+
+        // Calculate velocity vector for dynamic squash & stretch
+        const vx = (ball.x - prevX) / Math.max(0.001, dt);
+        const vy = (ball.y - prevY) / Math.max(0.001, dt);
+        const speed = Math.hypot(vx, vy);
+        ball.rotAngle = Math.atan2(vy, vx);
+        const stretch = Math.min(1.38, 1 + speed / 4200);
+        ball.squashX = stretch;
+        ball.squashY = 1 / Math.sqrt(stretch);
+
+        // Emit motion trail particle
+        trailParticles.push({
+          x: ball.x,
+          y: ball.y,
+          radius: ball.radius * 0.72,
+          alpha: 0.45,
+          color: target.color
+        });
+
+        if (ball.legProgress >= 1) {
+          // Hit corner or settled in center!
+          ball.x = target.x;
+          ball.y = target.y;
+          ball.startX = target.x;
+          ball.startY = target.y;
+          ball.legProgress = 0;
+
+          // Squash impact deformation
+          ball.squashX = 0.72;
+          ball.squashY = 1.32;
+
+          document.getElementById('introStatusText').textContent = target.label;
+
+          if (target.cornerId) {
+            flashCornerBracket(target.cornerId);
+            spawnCornerImpact(target.x, target.y, target.color, 20);
+            playBounceTone(ball.legIndex);
+            ball.legIndex++;
+          } else {
+            // Reached exact screen center!
+            spawnCornerImpact(w * 0.5, h * 0.5, '#4ade80', 26);
+            playBounceTone(4);
+            introPhase = 'settled';
+            ball.settleTime = 0;
+            document.getElementById('ignitePromptWrapper').classList.remove('hidden');
+          }
+        }
+      } else if (introPhase === 'settled' && ball) {
+        // Damped harmonic bounce + gentle magnetic levitation at center
+        ball.settleTime += dt;
+        const dampBounce = Math.exp(-ball.settleTime * 5.5) * Math.cos(ball.settleTime * 22) * 18;
+        const floatBob = Math.sin(ball.settleTime * 3.2) * 4;
+        ball.x = w * 0.5;
+        ball.y = h * 0.5 - Math.abs(dampBounce) + floatBob;
+        ball.squashX += (1 - ball.squashX) * Math.min(1, dt * 12);
+        ball.squashY += (1 - ball.squashY) * Math.min(1, dt * 12);
+      }
+
+      // Draw motion trail
+      for (let i = trailParticles.length - 1; i >= 0; i--) {
+        const tr = trailParticles[i];
+        tr.alpha -= dt * 1.9;
+        tr.radius *= 0.95;
+        if (tr.alpha <= 0) {
+          trailParticles.splice(i, 1);
+          continue;
+        }
+        introCtx.save();
+        introCtx.globalAlpha = Math.max(0, tr.alpha);
+        introCtx.fillStyle = tr.color;
+        introCtx.beginPath();
+        introCtx.arc(tr.x, tr.y, tr.radius, 0, Math.PI * 2);
+        introCtx.fill();
+        introCtx.restore();
+      }
+
+      // Render Glossy 3D-Shaded Kinetic Energy Ball
+      if (ball && introPhase !== 'booming' && introPhase !== 'done') {
+        drawKineticBall(introCtx, ball);
+      }
+
+      if (introPhase !== 'done') {
+        introAnimFrame = requestAnimationFrame(stepIntroAnimation);
+      }
+    }
+
+    function drawKineticBall(ctx, b) {
+      ctx.save();
+      ctx.translate(b.x, b.y);
+      ctx.rotate(b.rotAngle);
+      ctx.scale(b.squashX, b.squashY);
+
+      // Outer neon phosphor aura
+      const aura = ctx.createRadialGradient(0, 0, b.radius * 0.3, 0, 0, b.radius * 2.2);
+      aura.addColorStop(0, 'rgba(74, 222, 128, 0.55)');
+      aura.addColorStop(0.55, 'rgba(56, 189, 248, 0.18)');
+      aura.addColorStop(1, 'rgba(74, 222, 128, 0)');
+      ctx.fillStyle = aura;
+      ctx.beginPath();
+      ctx.arc(0, 0, b.radius * 2.2, 0, Math.PI * 2);
+      ctx.fill();
+
+      // Core 3D Sphere Gradient
+      const sphereGrad = ctx.createRadialGradient(
+        -b.radius * 0.32,
+        -b.radius * 0.32,
+        b.radius * 0.1,
+        0,
+        0,
+        b.radius
+      );
+      sphereGrad.addColorStop(0, '#ecfdf5');
+      sphereGrad.addColorStop(0.28, '#4ade80');
+      sphereGrad.addColorStop(0.75, '#059669');
+      sphereGrad.addColorStop(1, '#022c22');
+
+      ctx.fillStyle = sphereGrad;
+      ctx.shadowBlur = 22;
+      ctx.shadowColor = '#4ade80';
+      ctx.beginPath();
+      ctx.arc(0, 0, b.radius, 0, Math.PI * 2);
+      ctx.fill();
+
+      // Specular Studio Highlight
+      ctx.fillStyle = 'rgba(255, 255, 255, 0.72)';
+      ctx.beginPath();
+      ctx.ellipse(-b.radius * 0.32, -b.radius * 0.34, b.radius * 0.28, b.radius * 0.16, -0.5, 0, Math.PI * 2);
+      ctx.fill();
+
+      // Inner Tech Core Ring
+      ctx.strokeStyle = 'rgba(236, 253, 245, 0.65)';
+      ctx.lineWidth = 1.5;
+      ctx.beginPath();
+      ctx.arc(0, 0, b.radius * 0.56, 0, Math.PI * 2);
+      ctx.stroke();
+
+      ctx.restore();
+    }
+
+    function triggerBallBoom() {
+      if (introPhase === 'booming' || introPhase === 'done') return;
+      introPhase = 'booming';
+
+      const w = window.innerWidth;
+      const h = window.innerHeight;
+      const cx = w * 0.5;
+      const cy = h * 0.5;
+
+      playBoomExplosionSound();
+
+      // Hide center prompt immediately
+      document.getElementById('ignitePromptWrapper').classList.add('hidden');
+      document.getElementById('introStatusText').textContent = 'IGNITION // BOOTING TRINITRON CRT...';
+
+      // Massive multi-ring shockwave + 95 high-velocity explosion particles
+      shockwaves.push({ x: cx, y: cy, radius: 15, maxRadius: Math.max(w, h) * 0.85, alpha: 1, color: '#4ade80' });
+      shockwaves.push({ x: cx, y: cy, radius: 8, maxRadius: Math.max(w, h) * 0.6, alpha: 0.9, color: '#fbbf24' });
+      const palette = ['#4ade80', '#38bdf8', '#fbbf24', '#ecfdf5', '#34d399'];
+      for (let i = 0; i < 95; i++) {
+        const angle = Math.random() * Math.PI * 2;
+        const speed = 220 + Math.random() * 880;
+        sparkParticles.push({
+          x: cx,
+          y: cy,
+          vx: Math.cos(angle) * speed,
+          vy: Math.sin(angle) * speed,
+          life: 1,
+          decay: 1.1 + Math.random() * 0.9,
+          size: 2.5 + Math.random() * 4.5,
+          color: palette[i % palette.length]
+        });
+      }
+
+      // Brief radial flash + reveal CRT Television Portfolio with punchy zoom
+      const flashLayer = document.getElementById('boomFlashLayer');
+      flashLayer.style.opacity = '0.88';
+      setTimeout(() => {
+        flashLayer.style.opacity = '0';
+      }, 90);
+
+      setTimeout(() => {
+        revealMainPortfolio();
+      }, 280);
+    }
+
+    function revealMainPortfolio() {
+      const overlay = document.getElementById('introOverlay');
+      const mainApp = document.getElementById('mainAppContainer');
+      const crtWrapper = document.getElementById('crtContentWrapper');
+
+      overlay.classList.add('opacity-0', 'pointer-events-none');
+      mainApp.classList.remove('opacity-0', 'pointer-events-none');
+      mainApp.classList.add('tv-boom-reveal');
+
+      // Trigger CRT beam expand animation
+      if (crtWrapper) {
+        crtWrapper.classList.remove('crt-power-on');
+        void crtWrapper.offsetWidth;
+        crtWrapper.classList.add('crt-power-on');
+      }
+
+      setTimeout(() => {
+        overlay.classList.add('hidden');
+        introPhase = 'done';
+        if (introAnimFrame) cancelAnimationFrame(introAnimFrame);
+      }, 520);
+    }
+
+    function skipIntroInstant() {
+      playMechanicalClick(440, 0.04);
+      revealMainPortfolio();
+    }
+
+    function replayBallIntro() {
+      playMechanicalClick(500, 0.05);
+      const mainApp = document.getElementById('mainAppContainer');
+      mainApp.classList.remove('tv-boom-reveal');
+      mainApp.classList.add('opacity-0', 'pointer-events-none');
+      startBallIntroSequence();
+    }
+
+    // =========================================================
+    // STATE & CHANNEL CONFIGURATION
+    // =========================================================
+    let currentChannel = 1;
+    let isTvPoweredOn = true;
+    let brightnessLevels = [1, 1.2, 0.78, 0.9];
+    let brightnessIndex = 0;
+
+    const channelMeta = {
+      1: { label: 'CH 01 // HOME', dialAngle: -45 },
+      2: { label: 'CH 02 // PROJECTS', dialAngle: 15 },
+      3: { label: 'CH 03 // STACK', dialAngle: 75 },
+      4: { label: 'CH 04 // CONTACT', dialAngle: 135 }
+    };
+
+    const projectDetails = {
+      kazifasi: {
+        tag: 'KENYAN GIG & JOB PLATFORM',
+        title: 'Kazi Fasi',
+        desc: 'A fast, mobile-first Kenyan job and gig marketplace built to connect everyday hustlers, skilled technicians, and businesses with verified tasks and instant M-Pesa payouts.',
+        highlights: [
+          'Instant local job posting and real-time worker matching across Kenya',
+          'Integrated Safaricom Daraja M-Pesa STK Push for secure task payments',
+          'Lightweight, low-data interface engineered for fast mobile browsing'
+        ],
+        stack: ['React', 'Node.js', 'TypeScript', 'Safaricom Daraja API'],
+        link: 'https://github.com/juanix1'
+      },
+      realwood: {
+        tag: '3D FURNITURE SHOWROOM • KENYA',
+        title: 'Realwood Furnishers',
+        desc: 'Digital showroom and interactive furniture configurator crafted for Kenyan bespoke woodwork. Allows buyers to inspect hardwood grain finishes, customize dimensions, and book orders.',
+        highlights: [
+          'Interactive timber grain & upholstery previewer for custom furniture',
+          'Automated workshop cut-list & instant KES pricing calculator',
+          'Direct WhatsApp & M-Pesa deposit booking integration'
+        ],
+        stack: ['React', 'TypeScript', 'Interactive 3D', 'Supabase'],
+        link: 'https://www.tiktok.com/@julias254'
+      },
+      thefour: {
+        tag: 'MULTI-PILLAR SOFTWARE SUITE',
+        title: 'The Four',
+        desc: 'A streamlined four-module collaborative platform combining task execution, team comms, analytics, and workflow automation under one clean retro-modern interface.',
+        highlights: [
+          'Four synchronized core workspaces with zero context-switching lag',
+          'Cross-platform sync across Android mobile and desktop web clients',
+          'Real-time notifications and offline-first local state caching'
+        ],
+        stack: ['Kotlin', 'React', 'Node.js', 'SQLite / Supabase'],
+        link: 'https://github.com/juanix1'
+      }
+    };
+
+    // =========================================================
+    // WEB AUDIO API SYNTHESIZER (60Hz HUM, CLICKS & STATIC)
+    // =========================================================
+    let audioCtx = null;
+    let isAudioEnabled = false;
+    let humOsc = null;
+    let humGain = null;
+
+    function initAudio() {
+      if (!audioCtx) {
+        const AudioContextClass = window.AudioContext || window.webkitAudioContext;
+        audioCtx = new AudioContextClass();
+      }
+      if (audioCtx.state === 'suspended') {
+        audioCtx.resume();
+      }
+    }
+
+    function toggleAudio() {
+      initAudio();
+      isAudioEnabled = !isAudioEnabled;
+      const iconEl = document.getElementById('audioIcon');
+      const labelEl = document.getElementById('audioLabel');
+
+      if (isAudioEnabled) {
+        iconEl.textContent = '🔊';
+        labelEl.textContent = 'SFX: ON';
+        startCrtHum();
+        playMechanicalClick(620, 0.05);
+      } else {
+        iconEl.textContent = '🔇';
+        labelEl.textContent = 'SFX: OFF';
+        stopCrtHum();
+      }
+    }
+
+    function startCrtHum() {
+      if (!audioCtx || humOsc) return;
+      try {
+        humOsc = audioCtx.createOscillator();
+        humGain = audioCtx.createGain();
+        humOsc.type = 'sine';
+        humOsc.frequency.setValueAtTime(60, audioCtx.currentTime);
+        humGain.gain.setValueAtTime(0.012, audioCtx.currentTime);
+        humOsc.connect(humGain);
+        humGain.connect(audioCtx.destination);
+        humOsc.start();
+      } catch (e) {}
+    }
+
+    function stopCrtHum() {
+      if (humOsc) {
+        try {
+          humOsc.stop();
+          humOsc.disconnect();
+        } catch (e) {}
+        humOsc = null;
+        humGain = null;
+      }
+    }
+
+    function playMechanicalClick(freq = 520, duration = 0.045) {
+      if (!isAudioEnabled) return;
+      try {
+        initAudio();
+        const osc = audioCtx.createOscillator();
+        const gain = audioCtx.createGain();
+        osc.type = 'triangle';
+        osc.frequency.setValueAtTime(freq, audioCtx.currentTime);
+        osc.frequency.exponentialRampToValueAtTime(110, audioCtx.currentTime + duration);
+
+        gain.gain.setValueAtTime(0.16, audioCtx.currentTime);
+        gain.gain.exponentialRampToValueAtTime(0.001, audioCtx.currentTime + duration);
+
+        osc.connect(gain);
+        gain.connect(audioCtx.destination);
+        osc.start();
+        osc.stop(audioCtx.currentTime + duration);
+      } catch (e) {}
+    }
+
+    function playStaticBurst(duration = 0.22) {
+      if (!isAudioEnabled) return;
+      try {
+        initAudio();
+        const bufferSize = Math.floor(audioCtx.sampleRate * duration);
+        const buffer = audioCtx.createBuffer(1, bufferSize, audioCtx.sampleRate);
+        const data = buffer.getChannelData(0);
+        for (let i = 0; i < bufferSize; i++) {
+          data[i] = Math.random() * 2 - 1;
+        }
+        const noise = audioCtx.createBufferSource();
+        noise.buffer = buffer;
+
+        const filter = audioCtx.createBiquadFilter();
+        filter.type = 'bandpass';
+        filter.frequency.value = 1400;
+
+        const gain = audioCtx.createGain();
+        gain.gain.setValueAtTime(0.09, audioCtx.currentTime);
+        gain.gain.exponentialRampToValueAtTime(0.001, audioCtx.currentTime + duration);
+
+        noise.connect(filter);
+        filter.connect(gain);
+        gain.connect(audioCtx.destination);
+        noise.start();
+      } catch (e) {}
+    }
+
+    // =========================================================
+    // CRT STATIC FLICKER & CHANNEL SWITCHING LOGIC
+    // =========================================================
+    function triggerStaticFlicker() {
+      const overlay = document.getElementById('staticOverlay');
+      const canvas = document.getElementById('staticCanvas');
+      if (!overlay || !canvas) return;
+
+      const ctx = canvas.getContext('2d');
+      canvas.width = 240;
+      canvas.height = 180;
+      const imgData = ctx.createImageData(canvas.width, canvas.height);
+      const buf = imgData.data;
+
+      for (let i = 0; i < buf.length; i += 4) {
+        const val = Math.random() * 255;
+        buf[i] = val * 0.7;
+        buf[i + 1] = val;
+        buf[i + 2] = val * 0.75;
+        buf[i + 3] = 210;
+      }
+      ctx.putImageData(imgData, 0, 0);
+
+      overlay.classList.remove('static-active');
+      void overlay.offsetWidth;
+      overlay.classList.add('static-active');
+      playStaticBurst(0.22);
+    }
+
+    function switchChannel(ch) {
+      if (!isTvPoweredOn) return;
+      if (ch === currentChannel) {
+        playMechanicalClick(480, 0.03);
+        return;
+      }
+
+      currentChannel = ch;
+      playMechanicalClick(580, 0.05);
+      triggerStaticFlicker();
+      closeProjectModal();
+
+      // Update channel views
+      document.querySelectorAll('.channel-view').forEach((sec) => sec.classList.add('hidden'));
+      const activeSection = document.getElementById(`channel-${ch}`);
+      if (activeSection) activeSection.classList.remove('hidden');
+
+      // Update OSD badge
+      const badge = document.getElementById('osdChannelBadge');
+      if (badge && channelMeta[ch]) badge.textContent = channelMeta[ch].label;
+
+      // Update top quick pills
+      document.querySelectorAll('.ch-pill').forEach((pill) => {
+        const pillCh = Number(pill.getAttribute('data-ch-pill'));
+        if (pillCh === ch) {
+          pill.className = 'ch-pill px-2 py-1 rounded text-[11px] font-bold bg-emerald-500 text-zinc-950 transition cursor-pointer';
+        } else {
+          pill.className = 'ch-pill px-2 py-1 rounded text-[11px] font-bold bg-zinc-900/80 text-emerald-400/80 hover:text-emerald-300 border border-emerald-500/20 transition cursor-pointer';
+        }
+      });
+
+      // Update bezel push buttons
+      document.querySelectorAll('[data-bezel-ch]').forEach((btn) => {
+        const btnCh = Number(btn.getAttribute('data-bezel-ch'));
+        const label = btn.querySelector('span:first-child');
+        const dot = btn.querySelector('.ch-dot');
+        if (btnCh === ch) {
+          btn.classList.add('active-ch', 'bg-zinc-800', 'border-emerald-500/50');
+          btn.classList.remove('bg-zinc-900', 'border-zinc-700');
+          if (label) {
+            label.classList.add('text-emerald-300');
+            label.classList.remove('text-zinc-300');
+          }
+          if (dot) {
+            dot.classList.add('bg-emerald-400');
+            dot.classList.remove('bg-zinc-700');
+          }
+        } else {
+          btn.classList.remove('active-ch', 'bg-zinc-800', 'border-emerald-500/50');
+          btn.classList.add('bg-zinc-900', 'border-zinc-700');
+          if (label) {
+            label.classList.remove('text-emerald-300');
+            label.classList.add('text-zinc-300');
+          }
+          if (dot) {
+            dot.classList.remove('bg-emerald-400');
+            dot.classList.add('bg-zinc-700');
+          }
+        }
+      });
+
+      // Rotate VHF Tuner dial
+      const dial = document.getElementById('channelDial');
+      const dialNum = document.getElementById('dialNumber');
+      if (dial && channelMeta[ch]) {
+        dial.style.transform = `rotate(${channelMeta[ch].dialAngle}deg)`;
+      }
+      if (dialNum) {
+        dialNum.textContent = `0${ch}`;
+      }
+
+      // Reset internal scroll & update monkey position
+      const scrollBox = document.getElementById('tvScrollContainer');
+      if (scrollBox) {
+        scrollBox.scrollTop = 0;
+        updateVineMonkeyPosition();
+      }
+    }
+
+    function cycleChannel() {
+      const next = currentChannel >= 4 ? 1 : currentChannel + 1;
+      switchChannel(next);
+    }
+
+    function cycleBrightness() {
+      playMechanicalClick(430, 0.04);
+      brightnessIndex = (brightnessIndex + 1) % brightnessLevels.length;
+      const val = brightnessLevels[brightnessIndex];
+      document.documentElement.style.setProperty('--screen-brightness', val);
+
+      const dial = document.getElementById('brightnessDial');
+      const label = document.getElementById('brightnessLabel');
+      const angles = [0, 55, -65, -25];
+      if (dial) dial.style.transform = `rotate(${angles[brightnessIndex]}deg)`;
+      if (label) label.textContent = `${Math.round(val * 100)}%`;
+    }
+
+    function toggleTvPower() {
+      playMechanicalClick(310, 0.08);
+      isTvPoweredOn = !isTvPoweredOn;
+      const wrapper = document.getElementById('crtContentWrapper');
+      const led = document.getElementById('powerLed');
+
+      if (isTvPoweredOn) {
+        wrapper.classList.remove('crt-power-off');
+        wrapper.classList.add('crt-power-on');
+        led.className = 'w-3 h-3 rounded-full bg-emerald-400 shadow-[0_0_10px_#4ade80] anim-led';
+        if (isAudioEnabled) startCrtHum();
+      } else {
+        wrapper.classList.remove('crt-power-on');
+        wrapper.classList.add('crt-power-off');
+        led.className = 'w-3 h-3 rounded-full bg-red-500/50';
+        stopCrtHum();
+      }
+    }
+
+    // =========================================================
+    // PROJECT MODAL, CLIPBOARD & CONTACT FORM HANDLERS
+    // =========================================================
+    function openProjectModal(key) {
+      const proj = projectDetails[key];
+      if (!proj) return;
+      playMechanicalClick(660, 0.04);
+
+      document.getElementById('modalTag').textContent = proj.tag;
+      document.getElementById('modalTitle').textContent = proj.title;
+      document.getElementById('modalDesc').textContent = proj.desc;
+      document.getElementById('modalLink').href = proj.link;
+
+      const listEl = document.getElementById('modalHighlights');
+      listEl.innerHTML = proj.highlights.map((item) => `<li>${item}</li>`).join('');
+
+      const stackEl = document.getElementById('modalStack');
+      stackEl.innerHTML = proj.stack
+        .map((tech) => `<span class="px-2.5 py-1 rounded-lg bg-emerald-950/70 border border-emerald-500/30 text-emerald-300 font-mono">${tech}</span>`)
+        .join('');
+
+      document.getElementById('projectModal').classList.remove('hidden');
+    }
+
+    function closeProjectModal() {
+      const modal = document.getElementById('projectModal');
+      if (modal && !modal.classList.contains('hidden')) {
+        modal.classList.add('hidden');
+      }
+    }
+
+    // =========================================================
+    // GITHUB PAGES LIVE DEPLOYMENT & EXPORT HANDLERS
+    // =========================================================
+    function openDeployModal() {
+      playMechanicalClick(680, 0.05);
+      closeProjectModal();
+      const modal = document.getElementById('deployModal');
+      if (modal) modal.classList.remove('hidden');
+    }
+
+    function closeDeployModal() {
+      const modal = document.getElementById('deployModal');
+      if (modal && !modal.classList.contains('hidden')) {
+        modal.classList.add('hidden');
+      }
+    }
+
+    function copyLiveUrl(url) {
+      playMechanicalClick(720, 0.04);
+      const temp = document.createElement('textarea');
+      temp.value = url;
+      document.body.appendChild(temp);
+      temp.select();
+      try {
+        document.execCommand('copy');
+        const btn = document.getElementById('copyLiveUrlBtn');
+        if (btn) {
+          btn.textContent = 'COPIED!';
+          setTimeout(() => { btn.textContent = 'COPY LINK'; }, 1800);
+        }
+      } catch (e) {}
+      document.body.removeChild(temp);
+    }
+
+    function getCleanPortfolioHtml() {
+      // Clone document and reset runtime modal/overlay states so downloaded index.html boots cleanly
+      const clone = document.documentElement.cloneNode(true);
+      const deployModal = clone.querySelector('#deployModal');
+      if (deployModal) deployModal.classList.add('hidden');
+      const projectModal = clone.querySelector('#projectModal');
+      if (projectModal) projectModal.classList.add('hidden');
+      return '<!DOCTYPE html>\n' + clone.outerHTML;
+    }
+
+    function downloadPortfolioHtml() {
+      playMechanicalClick(760, 0.06);
+      const htmlContent = getCleanPortfolioHtml();
+      const blob = new Blob([htmlContent], { type: 'text/html;charset=utf-8' });
+      const url = URL.createObjectURL(blob);
+      const a = document.createElement('a');
+      a.href = url;
+      a.download = 'index.html';
+      document.body.appendChild(a);
+      a.click();
+      document.body.removeChild(a);
+      URL.revokeObjectURL(url);
+    }
+
+    function copyFullSourceCode() {
+      playMechanicalClick(720, 0.05);
+      const htmlContent = getCleanPortfolioHtml();
+      const temp = document.createElement('textarea');
+      temp.value = htmlContent;
+      document.body.appendChild(temp);
+      temp.select();
+      try {
+        document.execCommand('copy');
+        const btn = document.getElementById('copySourceBtn');
+        if (btn) {
+          btn.textContent = '✓ HTML COPIED TO CLIPBOARD!';
+          setTimeout(() => { btn.textContent = '📋 COPY FULL HTML CODE'; }, 2200);
+        }
+      } catch (e) {}
+      document.body.removeChild(temp);
+    }
+
+    function handleTransmission(e) {
+      e.preventDefault();
+      playMechanicalClick(740, 0.06);
+      const status = document.getElementById('formStatusMsg');
+      if (status) {
+        status.textContent = '✓ PACKET TRANSMITTED TO NAIROBI NODE [OK]';
+      }
+      e.target.reset();
+      setTimeout(() => {
+        if (status) status.textContent = '';
+      }, 4000);
+    }
+
+    // =========================================================
+    // SCROLL-REACTIVE VINE-CLIMBING MONKEY & LIVE EAT CLOCK
+    // =========================================================
+    function updateVineMonkeyPosition() {
+      const scrollBox = document.getElementById('tvScrollContainer');
+      const monkey = document.getElementById('vineMonkey');
+      const readout = document.getElementById('scrollPercentReadout');
+      const leftArm = document.getElementById('monkeyLeftArm');
+      const rightArm = document.getElementById('monkeyRightArm');
+
+      if (!scrollBox || !monkey) return;
+
+      const maxScroll = Math.max(1, scrollBox.scrollHeight - scrollBox.clientHeight);
+      const ratio = Math.min(1, Math.max(0, scrollBox.scrollTop / maxScroll));
+      const topPercent = 4 + ratio * 78;
+
+      monkey.style.top = `${topPercent}%`;
+      if (readout) readout.textContent = `${Math.round(ratio * 100)}%`;
+
+      // Alternate climbing arm reach based on scroll distance
+      const swing = Math.sin(scrollBox.scrollTop * 0.08) * 4;
+      if (leftArm) leftArm.setAttribute('d', `M18 24 Q10 ${16 + swing} 23 ${10 + swing}`);
+      if (rightArm) rightArm.setAttribute('d', `M30 26 Q38 ${20 - swing} 25 ${16 - swing}`);
+    }
+
+    function updateNairobiClock() {
+      const el = document.getElementById('liveClock');
+      if (!el) return;
+      try {
+        const now = new Date();
+        const formatted = now.toLocaleTimeString('en-GB', {
+          timeZone: 'Africa/Nairobi',
+          hour: '2-digit',
+          minute: '2-digit'
+        });
+        el.textContent = `${formatted} EAT`;
+      } catch (e) {
+        el.textContent = 'NAIROBI EAT';
+      }
+    }
+
+    // =========================================================
+    // INITIALIZATION & KEYBOARD SHORTCUTS
+    // =========================================================
+    window.onload = function () {
+      const scrollBox = document.getElementById('tvScrollContainer');
+      if (scrollBox) {
+        scrollBox.addEventListener('scroll', updateVineMonkeyPosition, { passive: true });
+      }
+
+      // Initialize dial rotation for Channel 01
+      document.getElementById('channelDial').style.transform = `rotate(${channelMeta[1].dialAngle}deg)`;
+
+      updateNairobiClock();
+      setInterval(updateNairobiClock, 1000);
+
+      // Launch the 4-Corner Kinetic Ball Intro Sequence on load
+      startBallIntroSequence();
+
+      // Keyboard shortcuts: 1-4 switch channels, Space/Enter ignites ball, Escape closes modal
+      document.addEventListener('keydown', (e) => {
+        if (introPhase === 'settled' && (e.key === 'Enter' || e.key === ' ')) {
+          e.preventDefault();
+          triggerBallBoom();
+          return;
+        }
+        if (['INPUT', 'TEXTAREA', 'SELECT'].includes(document.activeElement.tagName)) return;
+        if (e.key === '1') switchChannel(1);
+        if (e.key === '2') switchChannel(2);
+        if (e.key === '3') switchChannel(3);
+        if (e.key === '4') switchChannel(4);
+        if (e.key === 'Escape') {
+          closeProjectModal();
+          closeDeployModal();
+        }
+      });
+    };
+  </script>
+</body>
+</html>
