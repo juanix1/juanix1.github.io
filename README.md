@@ -1,50 +1,64 @@
-# 👋 Habari! I'm Julius Othiambo (@juanix1)
+# Julius Othiambo — Developer Portfolio
 
+Full-stack web and Android developer based in Nairobi, Kenya.
 
+🌐 **Live portfolio:** https://juanix1.github.io  
+🐙 **GitHub:** https://github.com/juanix1  
+🎥 **TikTok:** https://www.tiktok.com/@julias254
 
-Full-Stack Web & Android Engineer • Kenyan 🇰🇪
+## About
+I build practical software products for local communities and businesses, including marketplaces, commuter tools, service platforms and mobile-first experiences. My work spans frontend interfaces, backend APIs, databases, deployment and early-stage Android / peer-to-peer networking research.
 
-I build fast, resilient, and user-centered software products from end to end—combining modern web frontends, native Android applications, scalable backend APIs, and local fintech integrations like Safaricom Daraja (M-Pesa).
+## Featured projects
 
-🌐 Live Portfolio:[Link text] (https://juanix1.github.io)
+### 1. Mama Mboga Connect — Neighbourhood produce marketplace
+Connects customers, verified sellers and riders. Includes catalogue, cart and checkout, stock management, seller applications, admin oversight and delivery workflows. The delivery map and rider-location workflow are integrated and undergoing end-to-end testing.
 
-## 👨‍💻 About Me
+**Stack:** React, Vite, Node.js, Express, MongoDB Atlas  
+**Repository:** https://github.com/juanix1/mama-mboga-connect  
+**Frontend:** https://mama-mboga-connect.vercel.app  
+**API:** https://mama-mboga-connect-api.onrender.com
 
-🇰🇪 Nationality: Kenyan (Based in Nairobi)
+### 2. Njia CommunityHub — Nairobi commuter information
+A community-driven platform for sharing traffic conditions, matatu fares, stage queues and road delays. Includes route feeds, comments, helpful votes, profiles and moderation.
 
-💻 Focus: Full-Stack Web Development (React, TypeScript, Node.js) & Native Android (Kotlin, Jetpack Compose)
+**Stack:** React, Vite, Node.js, Express, MongoDB Atlas  
+**Repository:** https://github.com/juanix1/njia-community-hub
 
-⚡ What I Love Building: Gig marketplaces, interactive 3D product configurators, collaborative productivity suites, and seamless M-Pesa payment workflows.
+### 3. Kazi Safi — Skilled-services marketplace
+Connects clients with skilled fundis in Kenya. Supports provider profiles, project posts, quotations, communication and milestone tracking. Payments are currently demo-only.
 
-📱 Content & Demos: Sharing builds and dev snippets on TikTok at @julias254
+**Stack:** HTML, CSS, JavaScript, Supabase  
+**Repository:** https://github.com/juanix1/Kazi-safi
 
-🛠️ Tech Stack
+### 4. FREElink — Offline communication research
+An early-stage concept exploring phone-to-phone peer-to-peer wireless mesh relays for passing messages between nearby devices without continuous internet access. Messaging and voice are longer-term goals.
 
-Frontend & Mobile
+**Stage:** Early research and development  
+**GitHub:** https://github.com/juanix1
 
-Backend, Databases & Cloud
+### 5. Realwood Furnishers — Furniture storefront
+A digital storefront for furniture discovery, custom furniture enquiries, upholstery and repair requests, and catalogue administration. M-Pesa payment integration is not live.
 
-Integrations & Tooling
+**Stack:** React, TypeScript, Vite, Tailwind CSS, Supabase  
+**Repository:** https://github.com/juanix1/realwood-furnishers
 
-Payments: Safaricom Daraja API (M-Pesa STK Push & C2B)
+### 6. SafiCity — Waste collection concept
+A mobile-first Nairobi CBD concept for connecting residents and businesses with waste collection providers. Current repository is a frontend prototype; it does not dispatch collectors or store real bookings.
 
-DevOps & CI/CD: GitHub Actions, GitHub Pages, Linux / Termux
+**Stack:** HTML, CSS, JavaScript  
+**Repository:** https://github.com/juanix1/saficity
 
-## 🚀 Featured Projects
+## Other work
+- React and full-stack learning projects from IYF Season 12.
+- Wake & Pay Kenya — an early-stage device-registration and payment workflow prototype; not production-ready and no live payments are enabled.
 
-1. Kazi Fasi — Kenyan Gig & Job Discovery Platform
+## Technology areas
+- **Frontend:** React, Vite, TypeScript, JavaScript, HTML, CSS, Tailwind CSS
+- **Backend:** Node.js, Express
+- **Data:** MongoDB Atlas, Supabase
+- **Mobile / R&D:** Android development, peer-to-peer networking concepts
+- **Delivery:** GitHub, Vercel, Render, GitHub Pages
 
-A mobile-first job and task marketplace built to connect skilled Kenyan workers, freelancers, and local businesses with instant matching and M-Pesa escrow payouts.
-
-Stack: React, Node.js, TypeScript, Safaricom Daraja API
-
-2. Realwood Furnishers — Interactive 3D Woodwork Showroom
-
-A digital storefront and custom furniture configurator for bespoke Kenyan timber pieces, featuring live wood-grain & upholstery previews, custom sizing, and deposit checkout.
-
-Stack: React, TypeScript, Interactive 3D, Supabase
-
-3. The Four — Multi-Pillar Productivity & Workspace Suite
-
-A unified collaborative platform bringing tasks, real-time messaging, analytics, and automated workflows together into a single cohesive experience across web and mobile.
-
+---
+*Building useful technology for everyday life in Kenya.*
