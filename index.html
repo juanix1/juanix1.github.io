@@ -436,7 +436,7 @@
                     </h1>
 
                     <p class="text-zinc-100 text-base sm:text-lg leading-relaxed max-w-xl font-normal">
-                      Kenyan software engineer crafting crisp <span class="text-emerald-300 font-semibold">Android &amp; Full-Stack Web</span> applications—building platforms like <span class="text-amber-300 font-semibold">Kazi Fasi</span>, <span class="text-cyan-300 font-semibold">Realwood Furnishers</span>, and <span class="text-emerald-300 font-semibold">The Four</span>.
+                      Kenyan software developer building practical <span class="text-emerald-300 font-semibold">web &amp; Android products</span>—from local marketplaces and commuter tools to offline-first communication concepts.
                     </p>
 
                     <!-- Glassmorphic Retro Social & Direct Contact Cards (GitHub, TikTok, Mobile/WhatsApp) -->
@@ -627,87 +627,48 @@
                   <span class="font-mono text-xs text-emerald-300">CLICK ANY CARD FOR DETAILS</span>
                 </div>
 
-                <!-- 3 Featured Project Cards: Kazi Fasi, Realwood Furnishers, The Four -->
-                <div class="grid grid-cols-1 md:grid-cols-3 gap-4">
-                  
-                  <!-- Card 1: Kazi Fasi -->
-                  <article onclick="openProjectModal('kazifasi')" class="group rounded-2xl bg-zinc-900/95 hover:bg-emerald-950/45 border border-emerald-400/35 hover:border-emerald-300 p-5 transition-all duration-300 cursor-pointer flex flex-col justify-between shadow-lg hover:-translate-y-1">
-                    <div>
-                      <div class="flex items-center justify-between gap-2 mb-3">
-                        <span class="px-2.5 py-0.5 rounded-md bg-emerald-500/20 border border-emerald-400/40 text-emerald-200 font-mono text-xs font-bold">
-                          GIG &amp; WORK HUB
-                        </span>
-                        <span class="font-mono text-xs text-emerald-300 group-hover:translate-x-0.5 transition">[OPEN &rarr;]</span>
-                      </div>
-                      <h3 class="text-xl font-extrabold text-white group-hover:text-emerald-300 transition">Kazi Fasi</h3>
-                      <p class="text-sm text-zinc-200 mt-2.5 leading-relaxed">
-                        Fast job &amp; gig discovery platform built to connect skilled Kenyan workers, freelancers, and local businesses with instant task matching and M-Pesa escrow payouts.
-                      </p>
-                    </div>
-                    <div class="mt-4 pt-3 border-t border-zinc-700/80 flex flex-wrap items-center justify-between gap-2">
-                      <div class="flex flex-wrap gap-1.5 font-mono text-[11px] text-zinc-200">
-                        <span class="px-2 py-0.5 rounded bg-zinc-800 border border-zinc-600">React</span>
-                        <span class="px-2 py-0.5 rounded bg-zinc-800 border border-zinc-600">Node.js</span>
-                        <span class="px-2 py-0.5 rounded bg-zinc-800 border border-zinc-600">M-Pesa API</span>
-                      </div>
-                      <a href="https://github.com/juanix1" target="_blank" rel="noopener noreferrer" onclick="event.stopPropagation()" class="text-xs font-mono font-bold text-emerald-300 hover:underline">
-                        GitHub &nearr;
-                      </a>
-                    </div>
-                  </article>
+                <!-- Current portfolio projects -->
+                <div class="mb-1 flex flex-wrap items-center gap-2 font-mono text-[11px] text-zinc-400">
+                  <span class="px-2 py-1 rounded bg-emerald-500/10 border border-emerald-500/30 text-emerald-300">DEPLOYED / LIVE</span>
+                  <span class="px-2 py-1 rounded bg-amber-500/10 border border-amber-500/30 text-amber-300">ACTIVE DEVELOPMENT</span>
+                  <span class="px-2 py-1 rounded bg-violet-500/10 border border-violet-500/30 text-violet-300">EARLY STAGE</span>
+                </div>
+                <div class="grid grid-cols-1 md:grid-cols-2 xl:grid-cols-3 gap-4">
+                  <article onclick="openProjectModal('mama')" class="group rounded-2xl bg-zinc-900/95 hover:bg-emerald-950/40 border border-emerald-400/35 hover:border-emerald-300 p-5 transition-all duration-300 cursor-pointer flex flex-col justify-between shadow-lg hover:-translate-y-1">
+                    <div><div class="flex items-center justify-between gap-2 mb-3"><span class="px-2.5 py-0.5 rounded-md bg-emerald-500/20 border border-emerald-400/40 text-emerald-200 font-mono text-xs font-bold">PRODUCE MARKETPLACE</span><span class="font-mono text-xs text-emerald-300">[OPEN &rarr;]</span></div>
+                    <h3 class="text-xl font-extrabold text-white group-hover:text-emerald-300 transition">Mama Mboga Connect</h3><p class="text-sm text-zinc-200 mt-2.5 leading-relaxed">A neighbourhood produce marketplace connecting customers, verified shops, sellers and riders, with order management, stock control and delivery-map workflows being tested.</p></div>
+                    <div class="mt-4 pt-3 border-t border-zinc-700/80 flex flex-wrap items-center justify-between gap-2"><div class="flex flex-wrap gap-1.5 font-mono text-[11px] text-zinc-200"><span class="px-2 py-0.5 rounded bg-zinc-800 border border-zinc-600">React</span><span class="px-2 py-0.5 rounded bg-zinc-800 border border-zinc-600">Vite</span><span class="px-2 py-0.5 rounded bg-zinc-800 border border-zinc-600">Node.js</span></div>
+                    <a href="https://github.com/juanix1/mama-mboga-connect" target="_blank" rel="noopener noreferrer" onclick="event.stopPropagation()" class="text-xs font-mono font-bold text-emerald-300 hover:underline">GitHub &nearr;</a></div></article>
 
-                  <!-- Card 2: Realwood Furnishers -->
-                  <article onclick="openProjectModal('realwood')" class="group rounded-2xl bg-zinc-900/95 hover:bg-amber-950/40 border border-amber-400/35 hover:border-amber-300 p-5 transition-all duration-300 cursor-pointer flex flex-col justify-between shadow-lg hover:-translate-y-1">
-                    <div>
-                      <div class="flex items-center justify-between gap-2 mb-3">
-                        <span class="px-2.5 py-0.5 rounded-md bg-amber-500/20 border border-amber-400/40 text-amber-200 font-mono text-xs font-bold">
-                          3D SHOWROOM
-                        </span>
-                        <span class="font-mono text-xs text-amber-300 group-hover:translate-x-0.5 transition">[OPEN &rarr;]</span>
-                      </div>
-                      <h3 class="text-xl font-extrabold text-white group-hover:text-amber-300 transition">Realwood Furnishers</h3>
-                      <p class="text-sm text-zinc-200 mt-2.5 leading-relaxed">
-                        Interactive hardwood furniture storefront &amp; custom configurator showcasing handcrafted Kenyan timber pieces with live finish previews, custom sizing, and deposit checkout.
-                      </p>
-                    </div>
-                    <div class="mt-4 pt-3 border-t border-zinc-700/80 flex flex-wrap items-center justify-between gap-2">
-                      <div class="flex flex-wrap gap-1.5 font-mono text-[11px] text-zinc-200">
-                        <span class="px-2 py-0.5 rounded bg-zinc-800 border border-zinc-600">TypeScript</span>
-                        <span class="px-2 py-0.5 rounded bg-zinc-800 border border-zinc-600">3D Preview</span>
-                        <span class="px-2 py-0.5 rounded bg-zinc-800 border border-zinc-600">Supabase</span>
-                      </div>
-                      <a href="https://www.tiktok.com/@julias254" target="_blank" rel="noopener noreferrer" onclick="event.stopPropagation()" class="text-xs font-mono font-bold text-amber-300 hover:underline">
-                        @julias254 &nearr;
-                      </a>
-                    </div>
-                  </article>
+                  <article onclick="openProjectModal('njia')" class="group rounded-2xl bg-zinc-900/95 hover:bg-sky-950/40 border border-sky-400/35 hover:border-sky-300 p-5 transition-all duration-300 cursor-pointer flex flex-col justify-between shadow-lg hover:-translate-y-1">
+                    <div><div class="flex items-center justify-between gap-2 mb-3"><span class="px-2.5 py-0.5 rounded-md bg-sky-500/20 border border-sky-400/40 text-sky-200 font-mono text-xs font-bold">COMMUTER NETWORK</span><span class="font-mono text-xs text-sky-300">[OPEN &rarr;]</span></div>
+                    <h3 class="text-xl font-extrabold text-white group-hover:text-sky-300 transition">Njia CommunityHub</h3><p class="text-sm text-zinc-200 mt-2.5 leading-relaxed">A Nairobi commuter platform for community-submitted traffic, matatu fares, stage queues and road-delay updates, with comments, helpful votes and moderation.</p></div>
+                    <div class="mt-4 pt-3 border-t border-zinc-700/80 flex flex-wrap items-center justify-between gap-2"><div class="flex flex-wrap gap-1.5 font-mono text-[11px] text-zinc-200"><span class="px-2 py-0.5 rounded bg-zinc-800 border border-zinc-600">React</span><span class="px-2 py-0.5 rounded bg-zinc-800 border border-zinc-600">Express</span><span class="px-2 py-0.5 rounded bg-zinc-800 border border-zinc-600">MongoDB</span></div>
+                    <a href="https://github.com/juanix1/njia-community-hub" target="_blank" rel="noopener noreferrer" onclick="event.stopPropagation()" class="text-xs font-mono font-bold text-sky-300 hover:underline">GitHub &nearr;</a></div></article>
 
-                  <!-- Card 3: The Four -->
-                  <article onclick="openProjectModal('thefour')" class="group rounded-2xl bg-zinc-900/95 hover:bg-cyan-950/40 border border-cyan-400/35 hover:border-cyan-300 p-5 transition-all duration-300 cursor-pointer flex flex-col justify-between shadow-lg hover:-translate-y-1">
-                    <div>
-                      <div class="flex items-center justify-between gap-2 mb-3">
-                        <span class="px-2.5 py-0.5 rounded-md bg-cyan-500/20 border border-cyan-400/40 text-cyan-200 font-mono text-xs font-bold">
-                          CORE SYSTEM
-                        </span>
-                        <span class="font-mono text-xs text-cyan-300 group-hover:translate-x-0.5 transition">[OPEN &rarr;]</span>
-                      </div>
-                      <h3 class="text-xl font-extrabold text-white group-hover:text-cyan-300 transition">The Four</h3>
-                      <p class="text-sm text-zinc-200 mt-2.5 leading-relaxed">
-                        Unified four-pillar productivity &amp; collaborative workspace suite integrating tasks, real-time messaging, analytics, and automated workflows into one cohesive app.
-                      </p>
-                    </div>
-                    <div class="mt-4 pt-3 border-t border-zinc-700/80 flex flex-wrap items-center justify-between gap-2">
-                      <div class="flex flex-wrap gap-1.5 font-mono text-[11px] text-zinc-200">
-                        <span class="px-2 py-0.5 rounded bg-zinc-800 border border-zinc-600">Kotlin</span>
-                        <span class="px-2 py-0.5 rounded bg-zinc-800 border border-zinc-600">React</span>
-                        <span class="px-2 py-0.5 rounded bg-zinc-800 border border-zinc-600">Full-Stack</span>
-                      </div>
-                      <a href="https://github.com/juanix1" target="_blank" rel="noopener noreferrer" onclick="event.stopPropagation()" class="text-xs font-mono font-bold text-cyan-300 hover:underline">
-                        GitHub &nearr;
-                      </a>
-                    </div>
-                  </article>
+                  <article onclick="openProjectModal('kazisafi')" class="group rounded-2xl bg-zinc-900/95 hover:bg-amber-950/40 border border-amber-400/35 hover:border-amber-300 p-5 transition-all duration-300 cursor-pointer flex flex-col justify-between shadow-lg hover:-translate-y-1">
+                    <div><div class="flex items-center justify-between gap-2 mb-3"><span class="px-2.5 py-0.5 rounded-md bg-amber-500/20 border border-amber-400/40 text-amber-200 font-mono text-xs font-bold">FUNDIS & SERVICES</span><span class="font-mono text-xs text-amber-300">[OPEN &rarr;]</span></div>
+                    <h3 class="text-xl font-extrabold text-white group-hover:text-amber-300 transition">Kazi Safi</h3><p class="text-sm text-zinc-200 mt-2.5 leading-relaxed">A Kenyan services marketplace helping clients discover skilled fundis, request quotations, communicate and follow project milestones. Payments remain in demo mode.</p></div>
+                    <div class="mt-4 pt-3 border-t border-zinc-700/80 flex flex-wrap items-center justify-between gap-2"><div class="flex flex-wrap gap-1.5 font-mono text-[11px] text-zinc-200"><span class="px-2 py-0.5 rounded bg-zinc-800 border border-zinc-600">JavaScript</span><span class="px-2 py-0.5 rounded bg-zinc-800 border border-zinc-600">Supabase</span></div>
+                    <a href="https://github.com/juanix1/Kazi-safi" target="_blank" rel="noopener noreferrer" onclick="event.stopPropagation()" class="text-xs font-mono font-bold text-amber-300 hover:underline">GitHub &nearr;</a></div></article>
 
+                  <article onclick="openProjectModal('freelink')" class="group rounded-2xl bg-zinc-900/95 hover:bg-violet-950/40 border border-violet-400/35 hover:border-violet-300 p-5 transition-all duration-300 cursor-pointer flex flex-col justify-between shadow-lg hover:-translate-y-1">
+                    <div><div class="flex items-center justify-between gap-2 mb-3"><span class="px-2.5 py-0.5 rounded-md bg-violet-500/20 border border-violet-400/40 text-violet-200 font-mono text-xs font-bold">OFFLINE MESH COMMUNICATION</span><span class="font-mono text-xs text-violet-300">[OPEN &rarr;]</span></div>
+                    <h3 class="text-xl font-extrabold text-white group-hover:text-violet-300 transition">FREElink</h3><p class="text-sm text-zinc-200 mt-2.5 leading-relaxed">An early-stage phone-to-phone communication concept exploring peer-to-peer wireless relays for messaging and future voice features without continuous internet access.</p></div>
+                    <div class="mt-4 pt-3 border-t border-zinc-700/80 flex flex-wrap items-center justify-between gap-2"><div class="flex flex-wrap gap-1.5 font-mono text-[11px] text-zinc-200"><span class="px-2 py-0.5 rounded bg-zinc-800 border border-zinc-600">Android</span><span class="px-2 py-0.5 rounded bg-zinc-800 border border-zinc-600">Wireless Mesh</span></div>
+                    <a href="https://github.com/juanix1" target="_blank" rel="noopener noreferrer" onclick="event.stopPropagation()" class="text-xs font-mono font-bold text-violet-300 hover:underline">GitHub &nearr;</a></div></article>
+
+                  <article onclick="openProjectModal('realwood')" class="group rounded-2xl bg-zinc-900/95 hover:bg-rose-950/40 border border-rose-400/35 hover:border-rose-300 p-5 transition-all duration-300 cursor-pointer flex flex-col justify-between shadow-lg hover:-translate-y-1">
+                    <div><div class="flex items-center justify-between gap-2 mb-3"><span class="px-2.5 py-0.5 rounded-md bg-rose-500/20 border border-rose-400/40 text-rose-200 font-mono text-xs font-bold">DIGITAL FURNITURE STOREFRONT</span><span class="font-mono text-xs text-rose-300">[OPEN &rarr;]</span></div>
+                    <h3 class="text-xl font-extrabold text-white group-hover:text-rose-300 transition">Realwood Furnishers</h3><p class="text-sm text-zinc-200 mt-2.5 leading-relaxed">A modern furniture storefront for product discovery, custom-furniture enquiries, upholstery and repair requests, with an admin catalogue and Supabase-ready services.</p></div>
+                    <div class="mt-4 pt-3 border-t border-zinc-700/80 flex flex-wrap items-center justify-between gap-2"><div class="flex flex-wrap gap-1.5 font-mono text-[11px] text-zinc-200"><span class="px-2 py-0.5 rounded bg-zinc-800 border border-zinc-600">React</span><span class="px-2 py-0.5 rounded bg-zinc-800 border border-zinc-600">TypeScript</span><span class="px-2 py-0.5 rounded bg-zinc-800 border border-zinc-600">Supabase</span></div>
+                    <a href="https://github.com/juanix1/realwood-furnishers" target="_blank" rel="noopener noreferrer" onclick="event.stopPropagation()" class="text-xs font-mono font-bold text-rose-300 hover:underline">GitHub &nearr;</a></div></article>
+
+                  <article onclick="openProjectModal('saficity')" class="group rounded-2xl bg-zinc-900/95 hover:bg-cyan-950/40 border border-cyan-400/35 hover:border-cyan-300 p-5 transition-all duration-300 cursor-pointer flex flex-col justify-between shadow-lg hover:-translate-y-1">
+                    <div><div class="flex items-center justify-between gap-2 mb-3"><span class="px-2.5 py-0.5 rounded-md bg-cyan-500/20 border border-cyan-400/40 text-cyan-200 font-mono text-xs font-bold">WASTE COLLECTION MVP</span><span class="font-mono text-xs text-cyan-300">[OPEN &rarr;]</span></div>
+                    <h3 class="text-xl font-extrabold text-white group-hover:text-cyan-300 transition">SafiCity</h3><p class="text-sm text-zinc-200 mt-2.5 leading-relaxed">A Nairobi-focused concept connecting residents and businesses with waste-collection providers through pickup requests and a collector-facing workflow prototype.</p></div>
+                    <div class="mt-4 pt-3 border-t border-zinc-700/80 flex flex-wrap items-center justify-between gap-2"><div class="flex flex-wrap gap-1.5 font-mono text-[11px] text-zinc-200"><span class="px-2 py-0.5 rounded bg-zinc-800 border border-zinc-600">HTML</span><span class="px-2 py-0.5 rounded bg-zinc-800 border border-zinc-600">CSS</span><span class="px-2 py-0.5 rounded bg-zinc-800 border border-zinc-600">JavaScript</span></div>
+                    <a href="https://github.com/juanix1/saficity" target="_blank" rel="noopener noreferrer" onclick="event.stopPropagation()" class="text-xs font-mono font-bold text-cyan-300 hover:underline">GitHub &nearr;</a></div></article>
                 </div>
               </section>
 
@@ -1653,42 +1614,12 @@
     };
 
     const projectDetails = {
-      kazifasi: {
-        tag: 'KENYAN GIG & JOB PLATFORM',
-        title: 'Kazi Fasi',
-        desc: 'A fast, mobile-first Kenyan job and gig marketplace built to connect everyday hustlers, skilled technicians, and businesses with verified tasks and instant M-Pesa payouts.',
-        highlights: [
-          'Instant local job posting and real-time worker matching across Kenya',
-          'Integrated Safaricom Daraja M-Pesa STK Push for secure task payments',
-          'Lightweight, low-data interface engineered for fast mobile browsing'
-        ],
-        stack: ['React', 'Node.js', 'TypeScript', 'Safaricom Daraja API'],
-        link: 'https://github.com/juanix1'
-      },
-      realwood: {
-        tag: '3D FURNITURE SHOWROOM • KENYA',
-        title: 'Realwood Furnishers',
-        desc: 'Digital showroom and interactive furniture configurator crafted for Kenyan bespoke woodwork. Allows buyers to inspect hardwood grain finishes, customize dimensions, and book orders.',
-        highlights: [
-          'Interactive timber grain & upholstery previewer for custom furniture',
-          'Automated workshop cut-list & instant KES pricing calculator',
-          'Direct WhatsApp & M-Pesa deposit booking integration'
-        ],
-        stack: ['React', 'TypeScript', 'Interactive 3D', 'Supabase'],
-        link: 'https://www.tiktok.com/@julias254'
-      },
-      thefour: {
-        tag: 'MULTI-PILLAR SOFTWARE SUITE',
-        title: 'The Four',
-        desc: 'A streamlined four-module collaborative platform combining task execution, team comms, analytics, and workflow automation under one clean retro-modern interface.',
-        highlights: [
-          'Four synchronized core workspaces with zero context-switching lag',
-          'Cross-platform sync across Android mobile and desktop web clients',
-          'Real-time notifications and offline-first local state caching'
-        ],
-        stack: ['Kotlin', 'React', 'Node.js', 'SQLite / Supabase'],
-        link: 'https://github.com/juanix1'
-      }
+      mama: { tag: 'NEIGHBOURHOOD PRODUCE MARKETPLACE', title: 'Mama Mboga Connect', desc: 'A marketplace and small-business toolkit starting with a neighbourhood pilot. Customers browse produce and place orders while sellers manage shops and stock, administrators oversee the marketplace, and riders handle assigned deliveries.', highlights: ['Customer, seller, rider and administrator workflows with role-based access', 'MongoDB-backed catalogue, inventory, checkout and order management', 'Delivery map and rider location workflow integrated and undergoing end-to-end testing'], stack: ['React', 'Vite', 'Node.js', 'Express', 'MongoDB Atlas'], link: 'https://github.com/juanix1/mama-mboga-connect' },
+      njia: { tag: 'NAIROBI COMMUTER INFORMATION PLATFORM', title: 'Njia CommunityHub', desc: 'A community-driven commuter platform for sharing route conditions, matatu fares, stage queues and road delays across Nairobi transport corridors.', highlights: ['Route feed with traffic and fare filters plus freshness indicators', 'Comments, helpful votes and commuter profiles', 'Safety reporting and administrator moderation'], stack: ['React', 'Vite', 'Node.js', 'Express', 'MongoDB Atlas'], link: 'https://github.com/juanix1/njia-community-hub' },
+      kazisafi: { tag: 'KENYAN SKILLED-SERVICES MARKETPLACE', title: 'Kazi Safi', desc: 'A digital marketplace connecting clients with skilled fundis in Kenya, making it easier to discover service providers, request quotations and follow work progress.', highlights: ['Client and fundi profiles with project and quotation workflows', 'Photo portfolios, messaging and milestone tracking', 'English and Kiswahili interface; payments are currently demo-only'], stack: ['HTML', 'CSS', 'JavaScript', 'Supabase', 'Node.js'], link: 'https://github.com/juanix1/Kazi-safi' },
+      freelink: { tag: 'EARLY-STAGE OFFLINE COMMUNICATION R&D', title: 'FREElink', desc: 'An early-stage phone-to-phone communication project exploring peer-to-peer wireless mesh relays so nearby devices can pass messages across a chain without continuous mobile data or internet.', highlights: ['Phone-to-phone relay concept: one device can pass messages onward', 'Android-first exploration with cross-platform ambitions', 'Long-term direction includes messaging and voice communication'], stack: ['Android', 'Peer-to-Peer Networking', 'Wireless Mesh'], link: 'https://github.com/juanix1' },
+      realwood: { tag: 'KENYAN FURNITURE DIGITAL STOREFRONT', title: 'Realwood Furnishers', desc: 'A responsive furniture storefront supporting product discovery, custom furniture enquiries, upholstery and repair requests, and an administrator-managed catalogue.', highlights: ['Product catalogue and product-detail experiences', 'Custom furniture and upholstery/repair enquiry workflows', 'Supabase-backed admin and content services; M-Pesa is not live'], stack: ['React', 'TypeScript', 'Vite', 'Tailwind CSS', 'Supabase'], link: 'https://github.com/juanix1/realwood-furnishers' },
+      saficity: { tag: 'NAIROBI WASTE COLLECTION CONCEPT', title: 'SafiCity', desc: 'A mobile-first MVP concept connecting Nairobi CBD residents and businesses with waste collection providers.', highlights: ['Pickup request and collector-interest prototype flows', 'Illustrative collector dashboard and service-area examples', 'Backend, provider verification and real dispatch are future milestones'], stack: ['HTML5', 'CSS3', 'JavaScript'], link: 'https://github.com/juanix1/saficity' }
     };
 
     // =========================================================
